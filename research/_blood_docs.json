@@ -1,0 +1,194 @@
+[
+  {
+    "name": "README.md",
+    "path": "docs/README.md",
+    "sha": "3e1f299fe5098473788569e1a9cd9084a2841b29",
+    "size": 1324,
+    "url": "https://api.github.com/repos/anomalyco/blood/contents/docs/README.md?ref=dev",
+    "html_url": "https://github.com/anomalyco/blood/blob/dev/docs/README.md",
+    "git_url": "https://api.github.com/repos/anomalyco/blood/git/blobs/3e1f299fe5098473788569e1a9cd9084a2841b29",
+    "download_url": "https://raw.githubusercontent.com/anomalyco/blood/dev/docs/README.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/anomalyco/blood/contents/docs/README.md?ref=dev",
+      "git": "https://api.github.com/repos/anomalyco/blood/git/blobs/3e1f299fe5098473788569e1a9cd9084a2841b29",
+      "html": "https://github.com/anomalyco/blood/blob/dev/docs/README.md"
+    }
+  },
+  {
+    "name": "assets",
+    "path": "docs/assets",
+    "sha": "8840b1e4e696abb765f2a0945a5eba36bcbc4b72",
+    "size": 0,
+    "url": "https://api.github.com/repos/anomalyco/blood/contents/docs/assets?ref=dev",
+    "html_url": "https://github.com/anomalyco/blood/tree/dev/docs/assets",
+    "git_url": "https://api.github.com/repos/anomalyco/blood/git/trees/8840b1e4e696abb765f2a0945a5eba36bcbc4b72",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/anomalyco/blood/contents/docs/assets?ref=dev",
+      "git": "https://api.github.com/repos/anomalyco/blood/git/trees/8840b1e4e696abb765f2a0945a5eba36bcbc4b72",
+      "html": "https://github.com/anomalyco/blood/tree/dev/docs/assets"
+    }
+  },
+  {
+    "name": "blood-defaults.md",
+    "path": "docs/blood-defaults.md",
+    "sha": "daca1a5b20e865ee9c3bc9f586c14ab7679654ce",
+    "size": 8183,
+    "url": "https://api.github.com/repos/anomalyco/blood/contents/docs/blood-defaults.md?ref=dev",
+    "html_url": "https://github.com/anomalyco/blood/blob/dev/docs/blood-defaults.md",
+    "git_url": "https://api.github.com/repos/anomalyco/blood/git/blobs/daca1a5b20e865ee9c3bc9f586c14ab7679654ce",
+    "download_url": "https://raw.githubusercontent.com/anomalyco/blood/dev/docs/blood-defaults.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/anomalyco/blood/contents/docs/blood-defaults.md?ref=dev",
+      "git": "https://api.github.com/repos/anomalyco/blood/git/blobs/daca1a5b20e865ee9c3bc9f586c14ab7679654ce",
+      "html": "https://github.com/anomalyco/blood/blob/dev/docs/blood-defaults.md"
+    }
+  },
+  {
+    "name": "compiler-workflow.md",
+    "path": "docs/compiler-workflow.md",
+    "sha": "0c5d850073dc0a0708883f30c705b1cba62863f3",
+    "size": 7497,
+    "url": "https://api.github.com/repos/anomalyco/blood/contents/docs/compiler-workflow.md?ref=dev",
+    "html_url": "https://github.com/anomalyco/blood/blob/dev/docs/compiler-workflow.md",
+    "git_url": "https://api.github.com/repos/anomalyco/blood/git/blobs/0c5d850073dc0a0708883f30c705b1cba62863f3",
+    "download_url": "https://raw.githubusercontent.com/anomalyco/blood/dev/docs/compiler-workflow.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/anomalyco/blood/contents/docs/compiler-workflow.md?ref=dev",
+      "git": "https://api.github.com/repos/anomalyco/blood/git/blobs/0c5d850073dc0a0708883f30c705b1cba62863f3",
+      "html": "https://github.com/anomalyco/blood/blob/dev/docs/compiler-workflow.md"
+    }
+  },
+  {
+    "name": "features",
+    "path": "docs/features",
+    "sha": "30d4e87b32d4f4eec22b6f6e8b181ba236813ee1",
+    "size": 0,
+    "url": "https://api.github.com/repos/anomalyco/blood/contents/docs/features?ref=dev",
+    "html_url": "https://github.com/anomalyco/blood/tree/dev/docs/features",
+    "git_url": "https://api.github.com/repos/anomalyco/blood/git/trees/30d4e87b32d4f4eec22b6f6e8b181ba236813ee1",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/anomalyco/blood/contents/docs/features?ref=dev",
+      "git": "https://api.github.com/repos/anomalyco/blood/git/trees/30d4e87b32d4f4eec22b6f6e8b181ba236813ee1",
+      "html": "https://github.com/anomalyco/blood/tree/dev/docs/features"
+    }
+  },
+  {
+    "name": "guide",
+    "path": "docs/guide",
+    "sha": "abcb14692b1888969e304e9c073d58e03b4c73e7",
+    "size": 0,
+    "url": "https://api.github.com/repos/anomalyco/blood/contents/docs/guide?ref=dev",
+    "html_url": "https://github.com/anomalyco/blood/tree/dev/docs/guide",
+    "git_url": "https://api.github.com/repos/anomalyco/blood/git/trees/abcb14692b1888969e304e9c073d58e03b4c73e7",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/anomalyco/blood/contents/docs/guide?ref=dev",
+      "git": "https://api.github.com/repos/anomalyco/blood/git/trees/abcb14692b1888969e304e9c073d58e03b4c73e7",
+      "html": "https://github.com/anomalyco/blood/tree/dev/docs/guide"
+    }
+  },
+  {
+    "name": "invariants.md",
+    "path": "docs/invariants.md",
+    "sha": "174295a95f1395bd8eedd81d5feeb5e183847d26",
+    "size": 8139,
+    "url": "https://api.github.com/repos/anomalyco/blood/contents/docs/invariants.md?ref=dev",
+    "html_url": "https://github.com/anomalyco/blood/blob/dev/docs/invariants.md",
+    "git_url": "https://api.github.com/repos/anomalyco/blood/git/blobs/174295a95f1395bd8eedd81d5feeb5e183847d26",
+    "download_url": "https://raw.githubusercontent.com/anomalyco/blood/dev/docs/invariants.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/anomalyco/blood/contents/docs/invariants.md?ref=dev",
+      "git": "https://api.github.com/repos/anomalyco/blood/git/blobs/174295a95f1395bd8eedd81d5feeb5e183847d26",
+      "html": "https://github.com/anomalyco/blood/blob/dev/docs/invariants.md"
+    }
+  },
+  {
+    "name": "package.blood",
+    "path": "docs/package.blood",
+    "sha": "b65de3d0cd8d8fd15938773f0b7a8133392185de",
+    "size": 835,
+    "url": "https://api.github.com/repos/anomalyco/blood/contents/docs/package.blood?ref=dev",
+    "html_url": "https://github.com/anomalyco/blood/blob/dev/docs/package.blood",
+    "git_url": "https://api.github.com/repos/anomalyco/blood/git/blobs/b65de3d0cd8d8fd15938773f0b7a8133392185de",
+    "download_url": "https://raw.githubusercontent.com/anomalyco/blood/dev/docs/package.blood",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/anomalyco/blood/contents/docs/package.blood?ref=dev",
+      "git": "https://api.github.com/repos/anomalyco/blood/git/blobs/b65de3d0cd8d8fd15938773f0b7a8133392185de",
+      "html": "https://github.com/anomalyco/blood/blob/dev/docs/package.blood"
+    }
+  },
+  {
+    "name": "releasing.md",
+    "path": "docs/releasing.md",
+    "sha": "7a03adbce7570c5fe45f06960e1906b46bb63443",
+    "size": 8479,
+    "url": "https://api.github.com/repos/anomalyco/blood/contents/docs/releasing.md?ref=dev",
+    "html_url": "https://github.com/anomalyco/blood/blob/dev/docs/releasing.md",
+    "git_url": "https://api.github.com/repos/anomalyco/blood/git/blobs/7a03adbce7570c5fe45f06960e1906b46bb63443",
+    "download_url": "https://raw.githubusercontent.com/anomalyco/blood/dev/docs/releasing.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/anomalyco/blood/contents/docs/releasing.md?ref=dev",
+      "git": "https://api.github.com/repos/anomalyco/blood/git/blobs/7a03adbce7570c5fe45f06960e1906b46bb63443",
+      "html": "https://github.com/anomalyco/blood/blob/dev/docs/releasing.md"
+    }
+  },
+  {
+    "name": "style.md",
+    "path": "docs/style.md",
+    "sha": "15333225eb85845ca70b194562641459bcdac40b",
+    "size": 33968,
+    "url": "https://api.github.com/repos/anomalyco/blood/contents/docs/style.md?ref=dev",
+    "html_url": "https://github.com/anomalyco/blood/blob/dev/docs/style.md",
+    "git_url": "https://api.github.com/repos/anomalyco/blood/git/blobs/15333225eb85845ca70b194562641459bcdac40b",
+    "download_url": "https://raw.githubusercontent.com/anomalyco/blood/dev/docs/style.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/anomalyco/blood/contents/docs/style.md?ref=dev",
+      "git": "https://api.github.com/repos/anomalyco/blood/git/blobs/15333225eb85845ca70b194562641459bcdac40b",
+      "html": "https://github.com/anomalyco/blood/blob/dev/docs/style.md"
+    }
+  },
+  {
+    "name": "targets.md",
+    "path": "docs/targets.md",
+    "sha": "99ae974f832eb0dbdeae9cbfb118e1c900c41e15",
+    "size": 4498,
+    "url": "https://api.github.com/repos/anomalyco/blood/contents/docs/targets.md?ref=dev",
+    "html_url": "https://github.com/anomalyco/blood/blob/dev/docs/targets.md",
+    "git_url": "https://api.github.com/repos/anomalyco/blood/git/blobs/99ae974f832eb0dbdeae9cbfb118e1c900c41e15",
+    "download_url": "https://raw.githubusercontent.com/anomalyco/blood/dev/docs/targets.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/anomalyco/blood/contents/docs/targets.md?ref=dev",
+      "git": "https://api.github.com/repos/anomalyco/blood/git/blobs/99ae974f832eb0dbdeae9cbfb118e1c900c41e15",
+      "html": "https://github.com/anomalyco/blood/blob/dev/docs/targets.md"
+    }
+  },
+  {
+    "name": "windows-bootstrap.md",
+    "path": "docs/windows-bootstrap.md",
+    "sha": "cec4bf8c91bb5ac33059e331cb04fd22cd108de3",
+    "size": 5491,
+    "url": "https://api.github.com/repos/anomalyco/blood/contents/docs/windows-bootstrap.md?ref=dev",
+    "html_url": "https://github.com/anomalyco/blood/blob/dev/docs/windows-bootstrap.md",
+    "git_url": "https://api.github.com/repos/anomalyco/blood/git/blobs/cec4bf8c91bb5ac33059e331cb04fd22cd108de3",
+    "download_url": "https://raw.githubusercontent.com/anomalyco/blood/dev/docs/windows-bootstrap.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/anomalyco/blood/contents/docs/windows-bootstrap.md?ref=dev",
+      "git": "https://api.github.com/repos/anomalyco/blood/git/blobs/cec4bf8c91bb5ac33059e331cb04fd22cd108de3",
+      "html": "https://github.com/anomalyco/blood/blob/dev/docs/windows-bootstrap.md"
+    }
+  }
+]
