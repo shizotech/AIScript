@@ -1,6 +1,6 @@
 # pushing_local_to_github
 
-status: active
+status: done
 
 Task: push the entire local workspace to the fresh empty repo https://github.com/shizotech/AIScript.git (owner org `shizotech`, default branch `main`).
 
