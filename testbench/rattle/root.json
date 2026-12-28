@@ -1,0 +1,146 @@
+[
+  {
+    "name": "AGENTS.md",
+    "path": "AGENTS.md",
+    "sha": "496aca8cd87d0441e8225f42bb78dc4943e9ec7a",
+    "size": 642,
+    "url": "https://api.github.com/repos/anthropics/rattle/contents/AGENTS.md?ref=main",
+    "html_url": "https://github.com/anthropics/rattle/blob/main/AGENTS.md",
+    "git_url": "https://api.github.com/repos/anthropics/rattle/git/blobs/496aca8cd87d0441e8225f42bb78dc4943e9ec7a",
+    "download_url": "https://raw.githubusercontent.com/anthropics/rattle/main/AGENTS.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/anthropics/rattle/contents/AGENTS.md?ref=main",
+      "git": "https://api.github.com/repos/anthropics/rattle/git/blobs/496aca8cd87d0441e8225f42bb78dc4943e9ec7a",
+      "html": "https://github.com/anthropics/rattle/blob/main/AGENTS.md"
+    }
+  },
+  {
+    "name": "CLAUDE.md",
+    "path": "CLAUDE.md",
+    "sha": "43c994c2d3617f947bcb5adf1933e21dabe46bb5",
+    "size": 11,
+    "url": "https://api.github.com/repos/anthropics/rattle/contents/CLAUDE.md?ref=main",
+    "html_url": "https://github.com/anthropics/rattle/blob/main/CLAUDE.md",
+    "git_url": "https://api.github.com/repos/anthropics/rattle/git/blobs/43c994c2d3617f947bcb5adf1933e21dabe46bb5",
+    "download_url": "https://raw.githubusercontent.com/anthropics/rattle/main/CLAUDE.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/anthropics/rattle/contents/CLAUDE.md?ref=main",
+      "git": "https://api.github.com/repos/anthropics/rattle/git/blobs/43c994c2d3617f947bcb5adf1933e21dabe46bb5",
+      "html": "https://github.com/anthropics/rattle/blob/main/CLAUDE.md"
+    }
+  },
+  {
+    "name": "LICENSE",
+    "path": "LICENSE",
+    "sha": "16fe87b06e802f094b3fbb0894b137bca2b16ef1",
+    "size": 10847,
+    "url": "https://api.github.com/repos/anthropics/rattle/contents/LICENSE?ref=main",
+    "html_url": "https://github.com/anthropics/rattle/blob/main/LICENSE",
+    "git_url": "https://api.github.com/repos/anthropics/rattle/git/blobs/16fe87b06e802f094b3fbb0894b137bca2b16ef1",
+    "download_url": "https://raw.githubusercontent.com/anthropics/rattle/main/LICENSE",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/anthropics/rattle/contents/LICENSE?ref=main",
+      "git": "https://api.github.com/repos/anthropics/rattle/git/blobs/16fe87b06e802f094b3fbb0894b137bca2b16ef1",
+      "html": "https://github.com/anthropics/rattle/blob/main/LICENSE"
+    }
+  },
+  {
+    "name": "NOTICE",
+    "path": "NOTICE",
+    "sha": "593894f15365a17bc3396095c81b4ac4e59a80a8",
+    "size": 438,
+    "url": "https://api.github.com/repos/anthropics/rattle/contents/NOTICE?ref=main",
+    "html_url": "https://github.com/anthropics/rattle/blob/main/NOTICE",
+    "git_url": "https://api.github.com/repos/anthropics/rattle/git/blobs/593894f15365a17bc3396095c81b4ac4e59a80a8",
+    "download_url": "https://raw.githubusercontent.com/anthropics/rattle/main/NOTICE",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/anthropics/rattle/contents/NOTICE?ref=main",
+      "git": "https://api.github.com/repos/anthropics/rattle/git/blobs/593894f15365a17bc3396095c81b4ac4e59a80a8",
+      "html": "https://github.com/anthropics/rattle/blob/main/NOTICE"
+    }
+  },
+  {
+    "name": "README.md",
+    "path": "README.md",
+    "sha": "5577fa036f0353fc485451c99d62ad8ed332d6de",
+    "size": 11658,
+    "url": "https://api.github.com/repos/anthropics/rattle/contents/README.md?ref=main",
+    "html_url": "https://github.com/anthropics/rattle/blob/main/README.md",
+    "git_url": "https://api.github.com/repos/anthropics/rattle/git/blobs/5577fa036f0353fc485451c99d62ad8ed332d6de",
+    "download_url": "https://raw.githubusercontent.com/anthropics/rattle/main/README.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/anthropics/rattle/contents/README.md?ref=main",
+      "git": "https://api.github.com/repos/anthropics/rattle/git/blobs/5577fa036f0353fc485451c99d62ad8ed332d6de",
+      "html": "https://github.com/anthropics/rattle/blob/main/README.md"
+    }
+  },
+  {
+    "name": "antt",
+    "path": "antt",
+    "sha": "622e065c08bc3f4300aabff45c91902fb0d28b38",
+    "size": 0,
+    "url": "https://api.github.com/repos/anthropics/rattle/contents/antt?ref=main",
+    "html_url": "https://github.com/anthropics/rattle/tree/main/antt",
+    "git_url": "https://api.github.com/repos/anthropics/rattle/git/trees/622e065c08bc3f4300aabff45c91902fb0d28b38",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/anthropics/rattle/contents/antt?ref=main",
+      "git": "https://api.github.com/repos/anthropics/rattle/git/trees/622e065c08bc3f4300aabff45c91902fb0d28b38",
+      "html": "https://github.com/anthropics/rattle/tree/main/antt"
+    }
+  },
+  {
+    "name": "rattle",
+    "path": "rattle",
+    "sha": "2000144385f657df9884c1502f07d23242dbbdf6",
+    "size": 0,
+    "url": "https://api.github.com/repos/anthropics/rattle/contents/rattle?ref=main",
+    "html_url": "https://github.com/anthropics/rattle/tree/main/rattle",
+    "git_url": "https://api.github.com/repos/anthropics/rattle/git/trees/2000144385f657df9884c1502f07d23242dbbdf6",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/anthropics/rattle/contents/rattle?ref=main",
+      "git": "https://api.github.com/repos/anthropics/rattle/git/trees/2000144385f657df9884c1502f07d23242dbbdf6",
+      "html": "https://github.com/anthropics/rattle/tree/main/rattle"
+    }
+  },
+  {
+    "name": "skills",
+    "path": "skills",
+    "sha": "afa39b8305af2a09d90e538acf86368d41fc4c03",
+    "size": 0,
+    "url": "https://api.github.com/repos/anthropics/rattle/contents/skills?ref=main",
+    "html_url": "https://github.com/anthropics/rattle/tree/main/skills",
+    "git_url": "https://api.github.com/repos/anthropics/rattle/git/trees/afa39b8305af2a09d90e538acf86368d41fc4c03",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/anthropics/rattle/contents/skills?ref=main",
+      "git": "https://api.github.com/repos/anthropics/rattle/git/trees/afa39b8305af2a09d90e538acf86368d41fc4c03",
+      "html": "https://github.com/anthropics/rattle/tree/main/skills"
+    }
+  },
+  {
+    "name": "x86-model",
+    "path": "x86-model",
+    "sha": "ca1080aea66ff4a43dda093c83d6b48c7a045473",
+    "size": 0,
+    "url": "https://api.github.com/repos/anthropics/rattle/contents/x86-model?ref=main",
+    "html_url": "https://github.com/anthropics/rattle/tree/main/x86-model",
+    "git_url": "https://api.github.com/repos/anthropics/rattle/git/trees/ca1080aea66ff4a43dda093c83d6b48c7a045473",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/anthropics/rattle/contents/x86-model?ref=main",
+      "git": "https://api.github.com/repos/anthropics/rattle/git/trees/ca1080aea66ff4a43dda093c83d6b48c7a045473",
+      "html": "https://github.com/anthropics/rattle/tree/main/x86-model"
+    }
+  }
+]
