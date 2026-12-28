@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head id="head">
+    <meta charset="utf-8">
+    <title id="title">
+      Download &amp; Documentation
+      ⚡
+      Zig Programming Language
+    </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="/favicon.png">
+    <link rel="icon" href="/favicon.svg">
+    <link type="text/css" rel="stylesheet" href="/css/style.css">
+    <link type="text/css" rel="stylesheet" href="/css/navigation.css">
+    
+	<link type="text/css" rel="stylesheet" href="/css/home.css">
+	<style>
+		.block {
+			border: 2px solid grey;
+		}
+		.block h1 {
+			margin: 0;
+			font-size: 1.1em;
+			background: #f7a41d;
+			padding: 0.4em 0.7em;
+			color: black;
+		}
+		.block p {
+			margin: 0;
+			padding: 0.5em 0 0.5em 1.0em;
+		}
+	</style>
+
+  </head>
+  <body>
+    <div class="container">
+      <a href="/"><span id="header-image"></span></a>
+    </div>
+    <nav id="mobile-navbar" class="nav container">
+      <span style="overflow:hidden; max-width: 80%; display: inline-block; vertical-align:bottom;">Download &amp; Documentation
+      </span>
+      <label for="mobile-toggle" id="hamburger">
+        <svg style="width:2em;height:2em;" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z"/>
+        </svg>
+      </label>
+    </nav>
+    <div id="mobile-subnav">
+      <input type="checkbox" name="mobile-toggle" id="mobile-toggle">
+      <div class="" id="menu">
+        
+          <a class="navbar-item" href="/download/">Download &amp; Documentation</a>
+        
+        
+          <a class="navbar-item" href="/intro/">Intro</a>
+        
+        
+          <a class="navbar-item" href="/news/">News</a>
+        
+        <a href="https://codeberg.org/ziglang/zig" class="navbar-item external-link external-link-light">Source</a>
+        <a href="/community" class="navbar-item">Community</a>
+        
+          <a class="navbar-item" href="/zsf/">Zig Software Foundation</a>
+        
+        
+          <a class="navbar-item" href="/devlog/2026/">Devlog</a>
+        
+      </div>
+    </div>
+    <nav id="navbar" class="nav">
+      <div class="container" style="display:flex; justify-content: space-between;">
+        <div>
+          
+            <a class="navbar-item" href="/download/">Download &amp; Documentation</a>
+          
+          
+            <a class="navbar-item" href="/intro/">Introduction</a>
+          
+          
+            <a class="navbar-item" href="/news/">News</a>
+          
+          
+            <a class="navbar-item" href="/zsf/">Zig Software Foundation</a>
+          
+          
+            <a class="navbar-item" href="/devlog/2026/">Devlog</a>
+          
+          <a href="https://codeberg.org/ziglang/zig" class="navbar-item external-link external-link-light">Source</a>
+          <a href="/community" class="navbar-item">Community</a>
+        </div>
+      </div>
+    </nav>
+    <div id="content" role="main">
+      
+	<div class="container">
+		
+			<a id="back" href="/">
+				← Back to
+				<b>Home</b>
+			</a>
+		
+		<div id="releases"><h1><a class="" href="#releases">Releases</a></h1><p>Files are signed with <a href="https://jedisct1.github.io/minisign/">minisign</a> using this public key:</p><pre><code>RWSGOq2NVecA2UPNdBUZykf1CCb147pkmdtYxgb3Ti+JO/wCYvhbAb/U
+</code></pre><div class="block"><h1>Setting up an automation?</h1><p>If you’re automating the process of downloading Zig, you might want to learn about <a href="/download/community-mirrors/">Community Mirrors</a> to avoid downtime and help us save on bandwidth costs.</p></div></div>
+		
+			<style>
+				tbody th {
+					text-align: center;
+				}
+			</style>
+			<div>
+				
+			
+				
+					<h2 id="release-0.17.1">
+						<a href="#release-0.17.1">Latest Stable Version (0.17.1)</a>
+					</h2>
+					<ul>
+						<li>2026-11-02</li>
+						
+							<li><a href="https://ziglang.org/download/0.17.0/release-notes.html">Release Notes</a></li>
+						
+						
+							<li><a href="https://ziglang.org/documentation/0.17.1/">Language Reference</a></li>
+						
+						
+						
+							<li><a href="https://ziglang.org/documentation/0.17.1/std/">Standard Module Documentation</a></li>
+						
+					</ul>
+					<table>
+						<colgroup>
+							<col width="10%">
+							<col width="10%">
+							<col width="40%">
+							<col width="10%">
+						</colgroup>
+						<thead>
+							<tr>
+								<th>OS</th>
+								<th>Arch</th>
+								<th>Filename</th>
+								<th>Signature</th>
+								<th>Size</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr class="src">
+								<th colspan="2" rowspan="2">Source</th>
+								<td class="">
+									<a href="https://ziglang.org/download/0.17.1/zig-0.17.1.tar.xz">zig-0.17.1.tar.xz</a>
+								</td>
+								<td class="">
+									<a href="https://ziglang.org/download/0.17.1/zig-0.17.1.tar.xz.minisig">
+										minisig
+									</a>
+								</td>
+								<td class="">22MiB</td>
+							</tr>
+							
+								<tr class="src">
+									<td class="last-row-in-section">
+										<a href="https://ziglang.org/download/0.17.1/zig-bootstrap-0.17.1.tar.xz">zig-bootstrap-0.17.1.tar.xz</a>
+									</td>
+									<td class="last-row-in-section">
+										<a href="https://ziglang.org/download/0.17.1/zig-bootstrap-0.17.1.tar.xz.minisig">
+											minisig
+										</a>
+									</td>
+									<td class="last-row-in-section">55MiB</td>
+								</tr>
+							
+							
+								
+									
+										<tr>
+											
+												<th rowspan="3">Windows</th>
+											
+											<td class="">x86_64</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-x86_64-windows-0.17.1.zip">zig-x86_64-windows-0.17.1.zip</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-x86_64-windows-0.17.1.zip.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">96MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">aarch64</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-aarch64-windows-0.17.1.zip">zig-aarch64-windows-0.17.1.zip</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-aarch64-windows-0.17.1.zip.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">92MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="last-row-in-section">x86</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/download/0.17.1/zig-x86-windows-0.17.1.zip">zig-x86-windows-0.17.1.zip</a>
+											</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/download/0.17.1/zig-x86-windows-0.17.1.zip.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="last-row-in-section">97MiB</td>
+										</tr>
+									
+								
+							
+								
+									
+										<tr>
+											
+												<th rowspan="2">macOS</th>
+											
+											<td class="">x86_64</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-x86_64-macos-0.17.1.tar.xz">zig-x86_64-macos-0.17.1.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-x86_64-macos-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">57MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="last-row-in-section">aarch64</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/download/0.17.1/zig-aarch64-macos-0.17.1.tar.xz">zig-aarch64-macos-0.17.1.tar.xz</a>
+											</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/download/0.17.1/zig-aarch64-macos-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="last-row-in-section">51MiB</td>
+										</tr>
+									
+								
+							
+								
+									
+										<tr>
+											
+												<th rowspan="8">Linux</th>
+											
+											<td class="">x86_64</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz">zig-x86_64-linux-0.17.1.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">55MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">aarch64</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-aarch64-linux-0.17.1.tar.xz">zig-aarch64-linux-0.17.1.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-aarch64-linux-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">51MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">arm</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-arm-linux-0.17.1.tar.xz">zig-arm-linux-0.17.1.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-arm-linux-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">51MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">riscv64</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-riscv64-linux-0.17.1.tar.xz">zig-riscv64-linux-0.17.1.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-riscv64-linux-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">55MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">powerpc64le</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-powerpc64le-linux-0.17.1.tar.xz">zig-powerpc64le-linux-0.17.1.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-powerpc64le-linux-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">54MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">x86</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-x86-linux-0.17.1.tar.xz">zig-x86-linux-0.17.1.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-x86-linux-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">57MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">loongarch64</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-loongarch64-linux-0.17.1.tar.xz">zig-loongarch64-linux-0.17.1.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-loongarch64-linux-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">52MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="last-row-in-section">s390x</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/download/0.17.1/zig-s390x-linux-0.17.1.tar.xz">zig-s390x-linux-0.17.1.tar.xz</a>
+											</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/download/0.17.1/zig-s390x-linux-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="last-row-in-section">55MiB</td>
+										</tr>
+									
+								
+							
+								
+									
+										<tr>
+											
+												<th rowspan="5">FreeBSD</th>
+											
+											<td class="">aarch64</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-aarch64-freebsd-0.17.1.tar.xz">zig-aarch64-freebsd-0.17.1.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-aarch64-freebsd-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">50MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">arm</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-arm-freebsd-0.17.1.tar.xz">zig-arm-freebsd-0.17.1.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-arm-freebsd-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">52MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">powerpc64le</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-powerpc64le-freebsd-0.17.1.tar.xz">zig-powerpc64le-freebsd-0.17.1.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-powerpc64le-freebsd-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">54MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">riscv64</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-riscv64-freebsd-0.17.1.tar.xz">zig-riscv64-freebsd-0.17.1.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-riscv64-freebsd-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">55MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="last-row-in-section">x86_64</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/download/0.17.1/zig-x86_64-freebsd-0.17.1.tar.xz">zig-x86_64-freebsd-0.17.1.tar.xz</a>
+											</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/download/0.17.1/zig-x86_64-freebsd-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="last-row-in-section">55MiB</td>
+										</tr>
+									
+								
+							
+								
+									
+										<tr>
+											
+												<th rowspan="5">NetBSD</th>
+											
+											<td class="">aarch64</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-aarch64-netbsd-0.17.1.tar.xz">zig-aarch64-netbsd-0.17.1.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-aarch64-netbsd-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">50MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">arm</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-arm-netbsd-0.17.1.tar.xz">zig-arm-netbsd-0.17.1.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-arm-netbsd-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">53MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">riscv64</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-riscv64-netbsd-0.17.1.tar.xz">zig-riscv64-netbsd-0.17.1.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-riscv64-netbsd-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">55MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">x86</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-x86-netbsd-0.17.1.tar.xz">zig-x86-netbsd-0.17.1.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-x86-netbsd-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">58MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="last-row-in-section">x86_64</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/download/0.17.1/zig-x86_64-netbsd-0.17.1.tar.xz">zig-x86_64-netbsd-0.17.1.tar.xz</a>
+											</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/download/0.17.1/zig-x86_64-netbsd-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="last-row-in-section">55MiB</td>
+										</tr>
+									
+								
+							
+								
+									
+										<tr>
+											
+												<th rowspan="4">OpenBSD</th>
+											
+											<td class="">aarch64</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-aarch64-openbsd-0.17.1.tar.xz">zig-aarch64-openbsd-0.17.1.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-aarch64-openbsd-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">51MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">arm</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-arm-openbsd-0.17.1.tar.xz">zig-arm-openbsd-0.17.1.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-arm-openbsd-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">52MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">riscv64</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-riscv64-openbsd-0.17.1.tar.xz">zig-riscv64-openbsd-0.17.1.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/download/0.17.1/zig-riscv64-openbsd-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">55MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="last-row-in-section">x86_64</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/download/0.17.1/zig-x86_64-openbsd-0.17.1.tar.xz">zig-x86_64-openbsd-0.17.1.tar.xz</a>
+											</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/download/0.17.1/zig-x86_64-openbsd-0.17.1.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="last-row-in-section">56MiB</td>
+										</tr>
+									
+								
+							
+						</tbody>
+					</table>
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			</div>
+			<div>
+				
+					<h2 id="release-master">
+						<a href="#release-master">Bleeding Edge Development Version (master branch)</a>
+					</h2>
+					<ul>
+						<li>2026-12-28</li>
+						
+						
+							<li><a href="https://ziglang.org/documentation/master/">Language Reference</a></li>
+						
+						
+							<li><a href="https://ziglang.org/documentation/master/build.html">Build System Documentation</a></li>
+						
+						
+							<li><a href="https://ziglang.org/documentation/master/std/">Standard Module Documentation</a></li>
+						
+					</ul>
+					<table>
+						<colgroup>
+							<col width="10%">
+							<col width="10%">
+							<col width="40%">
+							<col width="10%">
+						</colgroup>
+						<thead>
+							<tr>
+								<th>OS</th>
+								<th>Arch</th>
+								<th>Filename</th>
+								<th>Signature</th>
+								<th>Size</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr class="src">
+								<th colspan="2" rowspan="2">Source</th>
+								<td class="">
+									<a href="https://ziglang.org/builds/zig-0.18.0-dev.2034+ae71867f6.tar.xz">zig-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+								</td>
+								<td class="">
+									<a href="https://ziglang.org/builds/zig-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+										minisig
+									</a>
+								</td>
+								<td class="">22MiB</td>
+							</tr>
+							
+								<tr class="src">
+									<td class="last-row-in-section">
+										<a href="https://ziglang.org/builds/zig-bootstrap-0.18.0-dev.2034+ae71867f6.tar.xz">zig-bootstrap-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+									</td>
+									<td class="last-row-in-section">
+										<a href="https://ziglang.org/builds/zig-bootstrap-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+											minisig
+										</a>
+									</td>
+									<td class="last-row-in-section">60MiB</td>
+								</tr>
+							
+							
+								
+									
+										<tr>
+											
+												<th rowspan="3">Windows</th>
+											
+											<td class="">x86_64</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-x86_64-windows-0.18.0-dev.2034+ae71867f6.zip">zig-x86_64-windows-0.18.0-dev.2034+ae71867f6.zip</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-x86_64-windows-0.18.0-dev.2034+ae71867f6.zip.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">98MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">aarch64</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-aarch64-windows-0.18.0-dev.2034+ae71867f6.zip">zig-aarch64-windows-0.18.0-dev.2034+ae71867f6.zip</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-aarch64-windows-0.18.0-dev.2034+ae71867f6.zip.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">93MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="last-row-in-section">x86</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/builds/zig-x86-windows-0.18.0-dev.2034+ae71867f6.zip">zig-x86-windows-0.18.0-dev.2034+ae71867f6.zip</a>
+											</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/builds/zig-x86-windows-0.18.0-dev.2034+ae71867f6.zip.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="last-row-in-section">99MiB</td>
+										</tr>
+									
+								
+							
+								
+									
+										<tr>
+											
+												<th rowspan="2">macOS</th>
+											
+											<td class="">x86_64</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-x86_64-macos-0.18.0-dev.2034+ae71867f6.tar.xz">zig-x86_64-macos-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-x86_64-macos-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">58MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="last-row-in-section">aarch64</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/builds/zig-aarch64-macos-0.18.0-dev.2034+ae71867f6.tar.xz">zig-aarch64-macos-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/builds/zig-aarch64-macos-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="last-row-in-section">52MiB</td>
+										</tr>
+									
+								
+							
+								
+									
+										<tr>
+											
+												<th rowspan="8">Linux</th>
+											
+											<td class="">x86_64</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-x86_64-linux-0.18.0-dev.2034+ae71867f6.tar.xz">zig-x86_64-linux-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-x86_64-linux-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">55MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">aarch64</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-aarch64-linux-0.18.0-dev.2034+ae71867f6.tar.xz">zig-aarch64-linux-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-aarch64-linux-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">51MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">arm</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-arm-linux-0.18.0-dev.2034+ae71867f6.tar.xz">zig-arm-linux-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-arm-linux-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">51MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">riscv64</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-riscv64-linux-0.18.0-dev.2034+ae71867f6.tar.xz">zig-riscv64-linux-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-riscv64-linux-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">54MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">powerpc64le</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-powerpc64le-linux-0.18.0-dev.2034+ae71867f6.tar.xz">zig-powerpc64le-linux-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-powerpc64le-linux-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">54MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">x86</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-x86-linux-0.18.0-dev.2034+ae71867f6.tar.xz">zig-x86-linux-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-x86-linux-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">57MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">loongarch64</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-loongarch64-linux-0.18.0-dev.2034+ae71867f6.tar.xz">zig-loongarch64-linux-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-loongarch64-linux-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">52MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="last-row-in-section">s390x</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/builds/zig-s390x-linux-0.18.0-dev.2034+ae71867f6.tar.xz">zig-s390x-linux-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/builds/zig-s390x-linux-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="last-row-in-section">55MiB</td>
+										</tr>
+									
+								
+							
+								
+									
+										<tr>
+											
+												<th rowspan="5">FreeBSD</th>
+											
+											<td class="">aarch64</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-aarch64-freebsd-0.18.0-dev.2034+ae71867f6.tar.xz">zig-aarch64-freebsd-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-aarch64-freebsd-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">51MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">arm</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-arm-freebsd-0.18.0-dev.2034+ae71867f6.tar.xz">zig-arm-freebsd-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-arm-freebsd-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">52MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">powerpc64le</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-powerpc64le-freebsd-0.18.0-dev.2034+ae71867f6.tar.xz">zig-powerpc64le-freebsd-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-powerpc64le-freebsd-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">54MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">riscv64</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-riscv64-freebsd-0.18.0-dev.2034+ae71867f6.tar.xz">zig-riscv64-freebsd-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-riscv64-freebsd-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">54MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="last-row-in-section">x86_64</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/builds/zig-x86_64-freebsd-0.18.0-dev.2034+ae71867f6.tar.xz">zig-x86_64-freebsd-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/builds/zig-x86_64-freebsd-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="last-row-in-section">55MiB</td>
+										</tr>
+									
+								
+							
+								
+									
+										<tr>
+											
+												<th rowspan="5">NetBSD</th>
+											
+											<td class="">aarch64</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-aarch64-netbsd-0.18.0-dev.2034+ae71867f6.tar.xz">zig-aarch64-netbsd-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-aarch64-netbsd-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">51MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">arm</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-arm-netbsd-0.18.0-dev.2034+ae71867f6.tar.xz">zig-arm-netbsd-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-arm-netbsd-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">53MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">riscv64</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-riscv64-netbsd-0.18.0-dev.2034+ae71867f6.tar.xz">zig-riscv64-netbsd-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-riscv64-netbsd-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">54MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">x86</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-x86-netbsd-0.18.0-dev.2034+ae71867f6.tar.xz">zig-x86-netbsd-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-x86-netbsd-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">58MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="last-row-in-section">x86_64</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/builds/zig-x86_64-netbsd-0.18.0-dev.2034+ae71867f6.tar.xz">zig-x86_64-netbsd-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/builds/zig-x86_64-netbsd-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="last-row-in-section">55MiB</td>
+										</tr>
+									
+								
+							
+								
+									
+										<tr>
+											
+												<th rowspan="4">OpenBSD</th>
+											
+											<td class="">aarch64</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-aarch64-openbsd-0.18.0-dev.2034+ae71867f6.tar.xz">zig-aarch64-openbsd-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-aarch64-openbsd-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">51MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">arm</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-arm-openbsd-0.18.0-dev.2034+ae71867f6.tar.xz">zig-arm-openbsd-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-arm-openbsd-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">52MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="">riscv64</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-riscv64-openbsd-0.18.0-dev.2034+ae71867f6.tar.xz">zig-riscv64-openbsd-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="">
+												<a href="https://ziglang.org/builds/zig-riscv64-openbsd-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="">55MiB</td>
+										</tr>
+									
+								
+									
+										<tr>
+											
+											<td class="last-row-in-section">x86_64</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/builds/zig-x86_64-openbsd-0.18.0-dev.2034+ae71867f6.tar.xz">zig-x86_64-openbsd-0.18.0-dev.2034+ae71867f6.tar.xz</a>
+											</td>
+											<td class="last-row-in-section">
+												<a href="https://ziglang.org/builds/zig-x86_64-openbsd-0.18.0-dev.2034+ae71867f6.tar.xz.minisig">
+													minisig
+												</a>
+											</td>
+											<td class="last-row-in-section">56MiB</td>
+										</tr>
+									
+								
+							
+						</tbody>
+					</table>
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			</div>
+		
+		<div id="history"><h2><a class="" href="#history">Full Release History</a></h2><p>The <a href="/download/index.json">JSON version of this page</a> includes older releases.</p></div>
+	</div>
+
+    </div>
+    <div class="container" style="text-align: center; padding: 2em 0;">
+      <div id="languages-menu">
+  
+  <span>This page is also available in the following languages:</span>
+  <br>
+  <div>
+    <a href="/download/" style="white-space: nowrap;">English (original)</a>
+  
+    <a href="/es-AR/download/" style="white-space: nowrap;">Español</a>
+  
+    <a href="/ru-RU/download/" style="white-space: nowrap;">Русский</a>
+  
+    <a href="/it-IT/download/" style="white-space: nowrap;">Italiano</a>
+  
+    <a href="/de-DE/download/" style="white-space: nowrap;">Deutsch</a>
+  
+    <a href="/uk-UA/download/" style="white-space: nowrap;">Українська</a>
+  
+    <a href="/ja-JP/download/" style="white-space: nowrap;">日本語</a>
+  
+    <a href="/zh-CN/download/" style="white-space: nowrap;">中文</a>
+  
+    <a href="/ko-KR/download/" style="white-space: nowrap;">한국어</a>
+  </div>
+</div>
+    </div>
+  </body>
+</html>
