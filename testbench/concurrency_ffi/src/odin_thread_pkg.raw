@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>package thread - pkg.odin-lang.org</title><meta property="og:type" content="website">
+<meta name="description" content="Multi-threading operations to spawn threads and thread pools.">
+<meta property="og:title" content="package thread - pkg.odin-lang.org">
+<meta property="og:description" content="Multi-threading operations to spawn threads and thread pools.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="package thread - pkg.odin-lang.org">
+<meta name="twitter:description" content="Multi-threading operations to spawn threads and thread pools.">
+	<meta name="theme-color" content="#1b1b1b" media="(prefers-color-scheme: dark)">
+	<meta name="theme-color" content="#fdfdfd" media="(prefers-color-scheme: light)">
+	<link rel="icon" href="/favicon.svg">
+	<link rel="stylesheet" type="text/css" href="https://odin-lang.org/scss/custom.min.css">
+	<link rel=stylesheet href="//odin-lang.org/lib/highlight/styles/github-dark.min.css">
+	<script src="//odin-lang.org/lib/highlight/highlight.min.js"></script>
+
+	<!-- Odin's grammar is shared with odin-lang.org; these docs add every builtin they document -->
+	<script>window.odinHighlightExtras = {built_in: "abs align_of append append_elem append_elem_string append_elems append_fixed_capacity_elem append_fixed_capacity_elems append_fixed_capacity_string append_nothing append_nothing_dynamic_array append_nothing_fixed_capacity_dynamic_array append_nothing_soa append_nothing_soa_fixed_capacity append_soa append_soa_elem append_soa_elems append_soa_fixed_capacity_elem append_soa_fixed_capacity_elems append_soa_fixed_capacity_slice append_soa_slice append_string assert assert_contextless assign_at assign_at_elem assign_at_elem_fixed_capacity_dynamic_array assign_at_elem_string assign_at_elem_string_fixed_capacity_dynamic_array assign_at_elems assign_at_elems_fixed_capacity_dynamic_array cap card clamp clear clear_dynamic_array clear_fixed_capacity_dynamic_array clear_map clear_soa clear_soa_dynamic_array clear_soa_fixed_capacity complex compress_values conj container_of copy copy_from_string copy_from_string16 copy_slice copy_slice_from_soa copy_soa copy_soa_from_slice delete delete_cstring delete_cstring16 delete_dynamic_array delete_key delete_map delete_slice delete_soa delete_soa_dynamic_array delete_soa_slice delete_string delete_string16 ensure ensure_contextless expand_values free free_all imag init_global_temporary_allocator inject_at inject_at_elem inject_at_elem_fixed_capacity_dynamic_array inject_at_elem_soa inject_at_elem_soa_fixed_capacity inject_at_elem_string inject_at_elem_string_fixed_capacity_dynamic_array inject_at_elems inject_at_elems_fixed_capacity_dynamic_array inject_at_elems_soa inject_at_elems_soa_fixed_capacity inject_at_slice_soa inject_at_slice_soa_fixed_capacity inject_at_soa jmag kmag len make make_aligned make_dynamic_array make_dynamic_array_len make_dynamic_array_len_cap make_map make_map_cap make_multi_pointer make_slice make_soa make_soa_aligned make_soa_dynamic_array make_soa_dynamic_array_len make_soa_dynamic_array_len_cap make_soa_slice map_entry map_insert map_upsert max mem_free mem_free_all min new new_aligned new_clone non_zero_append non_zero_append_elem non_zero_append_elem_fixed_capacity_string non_zero_append_elem_string non_zero_append_elems non_zero_append_soa_elem non_zero_append_soa_elems non_zero_make non_zero_make_dynamic_array_len non_zero_make_dynamic_array_len_cap non_zero_make_multi_pointer non_zero_make_slice non_zero_reserve non_zero_reserve_dynamic_array non_zero_reserve_soa non_zero_resize non_zero_resize_dynamic_array non_zero_resize_fixed_capacity_dynamic_array non_zero_resize_soa non_zero_resize_soa_fixed_capacity offset_of offset_of_by_string offset_of_member offset_of_selector ordered_remove ordered_remove_dynamic_array ordered_remove_fixed_capacity_dynamic_array ordered_remove_soa ordered_remove_soa_fixed_capacity panic panic_contextless pop pop_dynamic_array pop_fixed_capacity_dynamic_array pop_front pop_front_dynamic_array pop_front_fixed_capacity_dynamic_array pop_front_safe pop_front_safe_dynamic_array pop_front_safe_fixed_capacity_dynamic_array pop_front_safe_soa pop_front_safe_soa_fixed_capacity pop_front_soa pop_front_soa_fixed_capacity pop_safe pop_safe_dynamic_array pop_safe_fixed_capacity_dynamic_array pop_safe_soa pop_safe_soa_fixed_capacity pop_soa pop_soa_fixed_capacity quaternion raw_data raw_soa_footer_dynamic_array raw_soa_footer_slice real remove_range remove_range_dynamic_array remove_range_fixed_capacity_dynamic_array reserve reserve_dynamic_array reserve_map reserve_soa resize resize_dynamic_array resize_fixed_capacity_dynamic_array resize_soa resize_soa_fixed_capacity shrink shrink_dynamic_array shrink_map shrink_soa size_of soa_unzip soa_zip swizzle type_info_of type_of typeid_of unimplemented unimplemented_contextless unordered_remove unordered_remove_dynamic_array unordered_remove_fixed_capacity_dynamic_array unordered_remove_soa unordered_remove_soa_fixed_capacity", type: "Maybe Objc_Block any b16 b32 b64 b8 bool byte complex128 complex32 complex64 cstring cstring16 f16 f16be f16le f32 f32be f32le f64 f64be f64le i128 i128be i128le i16 i16be i16le i32 i32be i32le i64 i64be i64le i8 int quaternion128 quaternion256 quaternion64 rawptr rune string string16 typeid u128 u128be u128le u16 u16be u16le u32 u32be u32le u64 u64be u64le u8 uint uintptr", literal: "ODIN_ARCH ODIN_BUILD_MODE ODIN_COMPILE_TIMESTAMP ODIN_DEBUG ODIN_DEFAULT_TO_NIL_ALLOCATOR ODIN_DEFAULT_TO_PANIC_ALLOCATOR ODIN_DISABLE_ASSERT ODIN_ENDIAN ODIN_ERROR_POS_STYLE ODIN_NO_CRT ODIN_NO_ENTRY_POINT ODIN_NO_RTTI ODIN_OS ODIN_PLATFORM_SUBTARGET ODIN_PLATFORM_SUBTARGET_IOS ODIN_ROOT ODIN_VENDOR ODIN_VERSION ODIN_WINDOWS_SUBSYSTEM false nil true"};</script>
+	<script src="https://odin-lang.org/js/highlight-odin.js"></script>
+	<script>hljs.highlightAll()</script>
+	<!-- The sidebars and the code blocks' copy buttons, shared with odin-lang.org's documentation.
+	     Not deferred, so a collapsed sidebar is collapsed before the page is drawn -->
+	<script src="https://odin-lang.org/js/docs.js"></script>
+	<link rel="stylesheet" type="text/css" href="https://odin-lang.org/css/style.css">
+
+	<link rel="stylesheet" type="text/css" href="/style.css">
+</head>
+<body>
+<!-- Light and dark mode, shared with odin-lang.org. First in the <body> and not deferred, so the page is drawn in the right mode from the start -->
+<script src="https://odin-lang.org/js/theme.js"></script>
+<header class="sticky-top">
+	<nav class="navbar navbar-expand-lg navbar-dark bg-primary odin-menu">
+		<div class="container">
+			<a class="navbar-brand" href="https://odin-lang.org/">
+			<img src="https://odin-lang.org/logo.svg" height="30" alt="Odin"></a>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#odin-navbar-content" aria-controls="odin-navbar-content" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+			<div class="collapse navbar-collapse" id="odin-navbar-content">
+			<ul class="navbar-nav ms-md-auto">
+				<li class="nav-item"><a class="nav-link" href="https://odin-lang.org/">Home</a></li>
+				<li class="nav-item"><a class="nav-link" href="https://odin-lang.org/docs">Docs</a></li>
+				<li class="nav-item"><a class="nav-link active" href="/">Packages</a></li>
+				<li class="nav-item"><a class="nav-link" href="https://odin-lang.org/news">News</a></li>
+				<li class="nav-item"><a class="nav-link" href="https://odin-lang.org/showcase">Showcase</a></li>
+				<li class="nav-item"><a class="nav-link" href="https://odin-lang.org/games">Games</a></li>
+				<li class="nav-item"><a class="nav-link" href="https://forum.odin-lang.org">Forum</a></li>
+				<li class="nav-item"><a class="nav-link" href="https://odin-lang.org/community">Community</a></li>
+				<li class="nav-item"><a class="nav-link" href="https://github.com/odin-lang/Odin" target="_blank">GitHub</a></li>
+				<li class="nav-item">
+					<a
+						class="nav-link btn-dark-mode"
+						onclick="toggleDarkMode();"
+						title="Toggle Light/Dark Mode"
+					>
+						<span class="dark-mode-appearance">Appearance:</span>
+						<svg fill="white" id="dark-mode-icon" viewBox="0 0 384 512"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg>
+						<svg fill="white" id="light-mode-icon" viewBox="0 0 16 16">
+						  <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/>
+						</svg>
+					</button>
+					</a>
+				</li>
+			</ul>
+		</div>
+		</div>
+	</nav>
+</header>
+<main>
+<div class="container full-width">
+<div class="row odin-main odin-docs-layout my-4" id="pkg">
+<nav id="pkg-sidebar" class="col-lg-2 odin-sidebar odin-sidebar-border navbar-light sticky-top odin-below-navbar">
+<button type="button" class="odin-sidebar-toggle" data-sidebar="nav-sidebar" onclick="toggleSidebar(this)" aria-expanded="true" title="Toggle Packages"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span>Packages</span></button>
+<div class="odin-sidebar-content pb-3">
+<div class="odin-sidebar-current">Current Package: <em><a href="/core/thread">thread</a></em></div>
+<h4 class="odin-sidebar-title"><a style="text-transform: capitalize;" href="/core">core Library</a></h4>
+<ul>
+<li class="nav-item odin-sidebar-group"><a href="/core/archive">archive</a><ul>
+<li><a href="/core/archive/sevenz">sevenz</a></li>
+<li><a href="/core/archive/tar">tar</a></li>
+<li><a href="/core/archive/zip">zip</a></li>
+</ul>
+
+</li>
+<li class="nav-item"><a href="/core/bufio">bufio</a></li>
+<li class="nav-item"><a href="/core/bytes">bytes</a></li>
+<li class="nav-item odin-sidebar-group"><a href="/core/c">c</a><ul>
+<li><a href="/core/c/libc">libc</a></li>
+</ul>
+
+</li>
+<li class="nav-item odin-sidebar-group"><a href="/core/compress">compress</a><ul>
+<li><a href="/core/compress/bzip2">bzip2</a></li>
+<li><a href="/core/compress/deflate">deflate</a></li>
+<li><a href="/core/compress/filters">filters</a></li>
+<li><a href="/core/compress/gzip">gzip</a></li>
+<li><a href="/core/compress/lz4">lz4</a></li>
+<li><a href="/core/compress/lzma">lzma</a></li>
+<li><a href="/core/compress/pkzip-legacy">pkzip-<wbr>legacy</a></li>
+<li><a href="/core/compress/ppmd">ppmd</a></li>
+<li><a href="/core/compress/shoco">shoco</a></li>
+<li><a href="/core/compress/xz">xz</a></li>
+<li><a href="/core/compress/zlib">zlib</a></li>
+</ul>
+
+</li>
+<li class="nav-item odin-sidebar-group"><span class="odin-sidebar-label">container</span><ul>
+<li><a href="/core/container/avl">avl</a></li>
+<li><a href="/core/container/bit_array">bit_<wbr>array</a></li>
+<li><a href="/core/container/handle_map">handle_<wbr>map</a></li>
+<li><a href="/core/container/intrusive/list">intrusive/<wbr>list</a></li>
+<li><a href="/core/container/lru">lru</a></li>
+<li><a href="/core/container/pool">pool</a></li>
+<li><a href="/core/container/priority_queue">priority_<wbr>queue</a></li>
+<li><a href="/core/container/queue">queue</a></li>
+<li><a href="/core/container/rbtree">rbtree</a></li>
+<li><a href="/core/container/small_array">small_<wbr>array</a></li>
+<li><a href="/core/container/topological_sort">topological_<wbr>sort</a></li>
+<li><a href="/core/container/xar">xar</a></li>
+</ul>
+
+</li>
+<li class="nav-item odin-sidebar-group"><a href="/core/crypto">crypto</a><ul>
+<li><a href="/core/crypto/aead">aead</a></li>
+<li><a href="/core/crypto/aegis">aegis</a></li>
+<li><a href="/core/crypto/aes">aes</a></li>
+<li><a href="/core/crypto/argon2id">argon2id</a></li>
+<li><a href="/core/crypto/blake2b">blake2b</a></li>
+<li><a href="/core/crypto/blake2s">blake2s</a></li>
+<li><a href="/core/crypto/cert_store">cert_<wbr>store</a></li>
+<li><a href="/core/crypto/chacha20">chacha20</a></li>
+<li><a href="/core/crypto/chacha20poly1305">chacha20poly1305</a></li>
+<li><a href="/core/crypto/deoxysii">deoxysii</a></li>
+<li><a href="/core/crypto/ecdh">ecdh</a></li>
+<li><a href="/core/crypto/ecdsa">ecdsa</a></li>
+<li><a href="/core/crypto/ed25519">ed25519</a></li>
+<li><a href="/core/crypto/hash">hash</a></li>
+<li><a href="/core/crypto/hkdf">hkdf</a></li>
+<li><a href="/core/crypto/hmac">hmac</a></li>
+<li><a href="/core/crypto/kmac">kmac</a></li>
+<li><a href="/core/crypto/legacy/keccak">legacy/<wbr>keccak</a></li>
+<li><a href="/core/crypto/legacy/md5">legacy/<wbr>md5</a></li>
+<li><a href="/core/crypto/legacy/sha1">legacy/<wbr>sha1</a></li>
+<li><a href="/core/crypto/mldsa">mldsa</a></li>
+<li><a href="/core/crypto/mlkem">mlkem</a></li>
+<li><a href="/core/crypto/noise">noise</a></li>
+<li><a href="/core/crypto/pbkdf2">pbkdf2</a></li>
+<li><a href="/core/crypto/poly1305">poly1305</a></li>
+<li><a href="/core/crypto/ristretto255">ristretto255</a></li>
+<li><a href="/core/crypto/rsa">rsa</a></li>
+<li><a href="/core/crypto/sha2">sha2</a></li>
+<li><a href="/core/crypto/sha3">sha3</a></li>
+<li><a href="/core/crypto/shake">shake</a></li>
+<li><a href="/core/crypto/siphash">siphash</a></li>
+<li><a href="/core/crypto/sm3">sm3</a></li>
+<li><a href="/core/crypto/tls">tls</a></li>
+<li><a href="/core/crypto/tuplehash">tuplehash</a></li>
+<li><a href="/core/crypto/turboshake">turboshake</a></li>
+<li><a href="/core/crypto/x25519">x25519</a></li>
+<li><a href="/core/crypto/x448">x448</a></li>
+<li><a href="/core/crypto/x509">x509</a></li>
+</ul>
+
+</li>
+<li class="nav-item odin-sidebar-group"><span class="odin-sidebar-label">debug</span><ul>
+<li><a href="/core/debug/pe">pe</a></li>
+<li><a href="/core/debug/trace">trace</a></li>
+</ul>
+
+</li>
+<li class="nav-item"><a href="/core/diff">diff</a></li>
+<li class="nav-item"><a href="/core/dynlib">dynlib</a></li>
+<li class="nav-item odin-sidebar-group"><span class="odin-sidebar-label">encoding</span><ul>
+<li><a href="/core/encoding/asn1">asn1</a></li>
+<li><a href="/core/encoding/base32">base32</a></li>
+<li><a href="/core/encoding/base64">base64</a></li>
+<li><a href="/core/encoding/cbor">cbor</a></li>
+<li><a href="/core/encoding/csv">csv</a></li>
+<li><a href="/core/encoding/endian">endian</a></li>
+<li><a href="/core/encoding/entity">entity</a></li>
+<li><a href="/core/encoding/hex">hex</a></li>
+<li><a href="/core/encoding/hxa">hxa</a></li>
+<li><a href="/core/encoding/ini">ini</a></li>
+<li><a href="/core/encoding/json">json</a></li>
+<li><a href="/core/encoding/pem">pem</a></li>
+<li><a href="/core/encoding/uuid">uuid</a></li>
+<li><a href="/core/encoding/uuid/legacy">uuid/<wbr>legacy</a></li>
+<li><a href="/core/encoding/varint">varint</a></li>
+<li><a href="/core/encoding/xml">xml</a></li>
+</ul>
+
+</li>
+<li class="nav-item"><a href="/core/flags">flags</a></li>
+<li class="nav-item"><a href="/core/fmt">fmt</a></li>
+<li class="nav-item odin-sidebar-group"><a href="/core/hash">hash</a><ul>
+<li><a href="/core/hash/xxhash">xxhash</a></li>
+</ul>
+
+</li>
+<li class="nav-item odin-sidebar-group"><span class="odin-sidebar-label">http</span><ul>
+<li><a href="/core/http/server">server</a></li>
+</ul>
+
+</li>
+<li class="nav-item odin-sidebar-group"><a href="/core/image">image</a><ul>
+<li><a href="/core/image/bmp">bmp</a></li>
+<li><a href="/core/image/bng">bng</a></li>
+<li><a href="/core/image/jpeg">jpeg</a></li>
+<li><a href="/core/image/netpbm">netpbm</a></li>
+<li><a href="/core/image/png">png</a></li>
+<li><a href="/core/image/qoi">qoi</a></li>
+<li><a href="/core/image/tga">tga</a></li>
+</ul>
+
+</li>
+<li class="nav-item"><a href="/core/io">io</a></li>
+<li class="nav-item"><a href="/core/log">log</a></li>
+<li class="nav-item odin-sidebar-group"><a href="/core/math">math</a><ul>
+<li><a href="/core/math/big">big</a></li>
+<li><a href="/core/math/bits">bits</a></li>
+<li><a href="/core/math/cmplx">cmplx</a></li>
+<li><a href="/core/math/ease">ease</a></li>
+<li><a href="/core/math/fixed">fixed</a></li>
+<li><a href="/core/math/linalg">linalg</a></li>
+<li><a href="/core/math/linalg/glsl">linalg/<wbr>glsl</a></li>
+<li><a href="/core/math/linalg/hlsl">linalg/<wbr>hlsl</a></li>
+<li><a href="/core/math/noise">noise</a></li>
+<li><a href="/core/math/rand">rand</a></li>
+</ul>
+
+</li>
+<li class="nav-item odin-sidebar-group"><a href="/core/mem">mem</a><ul>
+<li><a href="/core/mem/tlsf">tlsf</a></li>
+<li><a href="/core/mem/virtual">virtual</a></li>
+</ul>
+
+</li>
+<li class="nav-item"><a href="/core/nbio">nbio</a></li>
+<li class="nav-item"><a href="/core/net">net</a></li>
+<li class="nav-item odin-sidebar-group"><span class="odin-sidebar-label">odin</span><ul>
+<li><a href="/core/odin/ast">ast</a></li>
+<li><a href="/core/odin/doc-format">doc-<wbr>format</a></li>
+<li><a href="/core/odin/parser">parser</a></li>
+<li><a href="/core/odin/tokenizer">tokenizer</a></li>
+<li><a href="/core/odin/tool-format">tool-<wbr>format</a></li>
+</ul>
+
+</li>
+<li class="nav-item"><a href="/core/os">os</a></li>
+<li class="nav-item odin-sidebar-group"><span class="odin-sidebar-label">path</span><ul>
+<li><a href="/core/path/filepath">filepath</a></li>
+<li><a href="/core/path/slashpath">slashpath</a></li>
+</ul>
+
+</li>
+<li class="nav-item odin-sidebar-group"><span class="odin-sidebar-label">prof</span><ul>
+<li><a href="/core/prof/spall">spall</a></li>
+</ul>
+
+</li>
+<li class="nav-item"><a href="/core/reflect">reflect</a></li>
+<li class="nav-item"><a href="/core/relative">relative</a></li>
+<li class="nav-item odin-sidebar-group"><a href="/core/rexcode">rexcode</a><ul>
+<li><a href="/core/rexcode/ir">ir</a></li>
+<li><a href="/core/rexcode/ir/spirv">ir/<wbr>spirv</a></li>
+<li><a href="/core/rexcode/ir/wasm">ir/<wbr>wasm</a></li>
+<li><a href="/core/rexcode/isa">isa</a></li>
+<li><a href="/core/rexcode/isa/arm32">isa/<wbr>arm32</a></li>
+<li><a href="/core/rexcode/isa/arm64">isa/<wbr>arm64</a></li>
+<li><a href="/core/rexcode/isa/mips">isa/<wbr>mips</a></li>
+<li><a href="/core/rexcode/isa/mos6502">isa/<wbr>mos6502</a></li>
+<li><a href="/core/rexcode/isa/mos65816">isa/<wbr>mos65816</a></li>
+<li><a href="/core/rexcode/isa/ppc">isa/<wbr>ppc</a></li>
+<li><a href="/core/rexcode/isa/ppc_vle">isa/<wbr>ppc_<wbr>vle</a></li>
+<li><a href="/core/rexcode/isa/riscv">isa/<wbr>riscv</a></li>
+<li><a href="/core/rexcode/isa/rsp">isa/<wbr>rsp</a></li>
+<li><a href="/core/rexcode/isa/x86">isa/<wbr>x86</a></li>
+</ul>
+
+</li>
+<li class="nav-item odin-sidebar-group"><a href="/core/simd">simd</a><ul>
+<li><a href="/core/simd/arm">arm</a></li>
+<li><a href="/core/simd/x86">x86</a></li>
+</ul>
+
+</li>
+<li class="nav-item odin-sidebar-group"><a href="/core/slice">slice</a><ul>
+<li><a href="/core/slice/heap">heap</a></li>
+</ul>
+
+</li>
+<li class="nav-item"><a href="/core/sort">sort</a></li>
+<li class="nav-item odin-sidebar-group"><a href="/core/strconv">strconv</a><ul>
+<li><a href="/core/strconv/decimal">decimal</a></li>
+</ul>
+
+</li>
+<li class="nav-item"><a href="/core/strings">strings</a></li>
+<li class="nav-item odin-sidebar-group"><a href="/core/sync">sync</a><ul>
+<li><a href="/core/sync/chan">chan</a></li>
+</ul>
+
+</li>
+<li class="nav-item odin-sidebar-group"><span class="odin-sidebar-label">sys</span><ul>
+<li><a href="/core/sys/android">android</a></li>
+<li><a href="/core/sys/android/native_app_glue">android/<wbr>native_<wbr>app_<wbr>glue</a></li>
+<li><a href="/core/sys/darwin">darwin</a></li>
+<li><a href="/core/sys/darwin/CoreFoundation">darwin/<wbr>CoreFoundation</a></li>
+<li><a href="/core/sys/darwin/CoreGraphics">darwin/<wbr>CoreGraphics</a></li>
+<li><a href="/core/sys/darwin/CoreText">darwin/<wbr>CoreText</a></li>
+<li><a href="/core/sys/darwin/DiskArbitration">darwin/<wbr>DiskArbitration</a></li>
+<li><a href="/core/sys/darwin/Foundation">darwin/<wbr>Foundation</a></li>
+<li><a href="/core/sys/darwin/FSEvents">darwin/<wbr>FSEvents</a></li>
+<li><a href="/core/sys/darwin/IOKit">darwin/<wbr>IOKit</a></li>
+<li><a href="/core/sys/darwin/ObjectiveC">darwin/<wbr>ObjectiveC</a></li>
+<li><a href="/core/sys/darwin/Security">darwin/<wbr>Security</a></li>
+<li><a href="/core/sys/freebsd">freebsd</a></li>
+<li><a href="/core/sys/info">info</a></li>
+<li><a href="/core/sys/kqueue">kqueue</a></li>
+<li><a href="/core/sys/linux">linux</a></li>
+<li><a href="/core/sys/linux/uring">linux/<wbr>uring</a></li>
+<li><a href="/core/sys/llvm">llvm</a></li>
+<li><a href="/core/sys/orca">orca</a></li>
+<li><a href="/core/sys/posix">posix</a></li>
+<li><a href="/core/sys/unix">unix</a></li>
+<li><a href="/core/sys/valgrind">valgrind</a></li>
+<li><a href="/core/sys/wasm/js">wasm/<wbr>js</a></li>
+<li><a href="/core/sys/wasm/wasi">wasm/<wbr>wasi</a></li>
+<li><a href="/core/sys/windows">windows</a></li>
+</ul>
+
+</li>
+<li class="nav-item odin-sidebar-group"><a href="/core/terminal">terminal</a><ul>
+<li><a href="/core/terminal/ansi">ansi</a></li>
+</ul>
+
+</li>
+<li class="nav-item"><a href="/core/testing">testing</a></li>
+<li class="nav-item odin-sidebar-group"><span class="odin-sidebar-label">text</span><ul>
+<li><a href="/core/text/edit">edit</a></li>
+<li><a href="/core/text/i18n">i18n</a></li>
+<li><a href="/core/text/match">match</a></li>
+<li><a href="/core/text/regex">regex</a></li>
+<li><a href="/core/text/regex/common">regex/<wbr>common</a></li>
+<li><a href="/core/text/regex/compiler">regex/<wbr>compiler</a></li>
+<li><a href="/core/text/regex/optimizer">regex/<wbr>optimizer</a></li>
+<li><a href="/core/text/regex/parser">regex/<wbr>parser</a></li>
+<li><a href="/core/text/regex/tokenizer">regex/<wbr>tokenizer</a></li>
+<li><a href="/core/text/regex/virtual_machine">regex/<wbr>virtual_<wbr>machine</a></li>
+<li><a href="/core/text/scanner">scanner</a></li>
+<li><a href="/core/text/table">table</a></li>
+</ul>
+
+</li>
+<li class="nav-item"><a class="active" href="/core/thread">thread</a></li>
+<li class="nav-item odin-sidebar-group"><a href="/core/time">time</a><ul>
+<li><a href="/core/time/datetime">datetime</a></li>
+<li><a href="/core/time/timezone">timezone</a></li>
+</ul>
+
+</li>
+<li class="nav-item odin-sidebar-group"><a href="/core/unicode">unicode</a><ul>
+<li><a href="/core/unicode/utf16">utf16</a></li>
+<li><a href="/core/unicode/utf8">utf8</a></li>
+<li><a href="/core/unicode/utf8/utf8string">utf8/<wbr>utf8string</a></li>
+</ul>
+
+</li>
+</ul>
+</div>
+</nav>
+<article class="col-lg-8 p-4 documentation odin-article">
+<nav class="pkg-breadcrumb" aria-label="breadcrumb">
+<ol class="breadcrumb">
+<li class="breadcrumb-item"><a href="/core">core</a></li>
+<li class="breadcrumb-item active" aria-current="page"><a href="/core/thread">thread</a></li>
+</ol>
+</nav>
+<h1>package core:thread<div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread"><em>Source</em></a></div></h1>
+<ul class="odin-collection-meta odin-pkg-meta">
+<li><code class="odin-import"><span class="keyword">import</span> <span class="string">&quot;core:thread&quot;</span></code> <button type="button" class="copy-import" data-copy="import &quot;core:thread&quot;" title="Copy the import declaration" aria-label="Copy the import declaration">copy</button></li>
+<li><span>Source</span> <a href="https://github.com/odin-lang/Odin/tree/master/core/thread">odin-lang/Odin/core/thread</a></li>
+<li><span>Files</span> 2</li>
+<li><span>Declarations</span> 50</li>
+</ul>
+
+		<div class="odin-search-wrapper">
+			<div class="odin-search-field">
+				<input type="search" id="odin-search" class="odin-search-package" autocomplete="off" spellcheck="false" placeholder="Fuzzy Search...">
+				<div class="odin-search-shortcut">
+					<div class="odin-search-key key-macos">⌘K</div>
+					<div class="odin-search-key key-windows">Ctrl+K</div>
+					<span class="odin-search-or">or</span>
+					<div class="odin-search-key">/</div>
+				</div>
+			</div>
+			<button type="button" class="odin-shortcuts-button" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M9.5 10h.01M12.5 10h.01M15.5 10h.01M18 10h.01M6.5 14h.01M17.5 14h.01M9.5 14h5"/></svg>
+			</button>
+		</div>
+	
+<div id="odin-search-info">
+<div id="odin-search-time"></div>
+
+		<div id="odin-search-options">
+			<input type="checkbox" id="odin-search-filter" name="odin-search-filter">
+			<label for="odin-search-filter">Filter Results</label>
+		</div>
+</div>
+<ul id="odin-search-results"></ul>
+<div id="pkg-top">
+<h2>Overview</h2>
+<div id="pkg-overview">
+<p>Multi-threading operations to spawn threads and thread pools.</p>
+</div>
+<h2 id="pkg-external-examples"><a class="pkg-section-link" href="#pkg-external-examples">External Examples <span class="pkg-count">3</span><span class="a-hidden">&nbsp;¶</span></a></h2>
+<p class="pkg-examples-note">The programs in <a href="https://github.com/odin-lang/examples">odin-lang/examples</a> about this package, and how many of its declarations each uses.</p>
+<ul class="pkg-examples-tree"><li><span class="pkg-examples-folder">thread/</span><ul><li><a href="/examples/thread/basics/" title="Shows how to start a thread and let it do some calculations while the main thead also does some calculations.">basics</a><span class="pkg-examples-used" title="uses 5 of the package's declarations">5</span></li>
+<li><span class="pkg-examples-folder">pool/</span><ul><li><a href="/examples/thread/pool/basic/">basic</a><span class="pkg-examples-used" title="uses 8 of the package's declarations">8</span></li>
+</ul></li>
+<li><a href="/examples/thread/sync_mutex/" title="Demonstrates how to spawn multiple threads and safely access data from each by using a mutex.">sync_mutex</a><span class="pkg-examples-used" title="uses 4 of the package's declarations">4</span></li>
+</ul></li>
+</ul>
+<div id="pkg-index">
+<h2>Index</h2>
+<div>
+<details class="doc-index" id="doc-index-types" aria-labelledby="doc-index-types-header">
+<summary id="doc-index-types-header">
+Types (10)</summary>
+<ul>
+<li><a href="#Pool">Pool</a></li>
+<li><a href="#Pool_Thread_Data">Pool_Thread_Data</a></li>
+<li><a href="#Task">Task</a></li>
+<li><a href="#Task_Proc">Task_Proc</a></li>
+<li><a href="#Thread">Thread</a></li>
+<li><a href="#Thread_Fini_Proc">Thread_Fini_Proc</a></li>
+<li><a href="#Thread_Init_Proc">Thread_Init_Proc</a></li>
+<li><a href="#Thread_Priority">Thread_Priority</a></li>
+<li><a href="#Thread_Proc">Thread_Proc</a></li>
+<li><a href="#Thread_State">Thread_State</a></li>
+</ul>
+</details>
+</div>
+<div>
+<details class="doc-index" id="doc-index-constants" aria-labelledby="doc-index-constants-header">
+<summary id="doc-index-constants-header">
+Constants (2)</summary>
+<ul>
+<li><a href="#IS_SUPPORTED">IS_SUPPORTED</a></li>
+<li><a href="#MAX_USER_ARGUMENTS">MAX_USER_ARGUMENTS</a></li>
+</ul>
+</details>
+</div>
+<div>
+<details class="doc-index" id="doc-index-variables" aria-labelledby="doc-index-variables-header">
+<summary id="doc-index-variables-header">
+Variables (0)</summary>
+<p class="pkg-empty-section">This section is empty.</p>
+</details>
+</div>
+<div>
+<details class="doc-index" id="doc-index-procedures" aria-labelledby="doc-index-procedures-header">
+<summary id="doc-index-procedures-header">
+Procedures (38)</summary>
+<ul class="doc-index-list">
+<li><a href="#create">create</a></li>
+<li class="doc-index-group"><details open><summary>create_… <span class="doc-index-group-count">(6)</span></summary>
+<ul>
+<li><a href="#create_and_start">create_and_start</a></li>
+<li><a href="#create_and_start_with_data">create_and_start_with_data</a></li>
+<li><a href="#create_and_start_with_poly_data">create_and_start_with_poly_data</a></li>
+<li><a href="#create_and_start_with_poly_data2">create_and_start_with_poly_data2</a></li>
+<li><a href="#create_and_start_with_poly_data3">create_and_start_with_poly_data3</a></li>
+<li><a href="#create_and_start_with_poly_data4">create_and_start_with_poly_data4</a></li>
+</ul></details></li>
+<li><a href="#destroy">destroy</a></li>
+<li><a href="#get_name">get_name</a></li>
+<li><a href="#is_done">is_done</a></li>
+<li><a href="#join">join</a></li>
+<li><a href="#join_multiple">join_multiple</a></li>
+<li class="doc-index-group"><details open><summary>pool_… <span class="doc-index-group-count">(17)</span></summary>
+<ul>
+<li><a href="#pool_add_task">pool_add_task</a></li>
+<li><a href="#pool_destroy">pool_destroy</a></li>
+<li><a href="#pool_do_work">pool_do_work</a></li>
+<li><a href="#pool_finish">pool_finish</a></li>
+<li><a href="#pool_init">pool_init</a></li>
+<li><a href="#pool_is_empty">pool_is_empty</a></li>
+<li><a href="#pool_join">pool_join</a></li>
+<li><a href="#pool_num_done">pool_num_done</a></li>
+<li><a href="#pool_num_in_processing">pool_num_in_processing</a></li>
+<li><a href="#pool_num_outstanding">pool_num_outstanding</a></li>
+<li><a href="#pool_num_waiting">pool_num_waiting</a></li>
+<li><a href="#pool_pop_done">pool_pop_done</a></li>
+<li><a href="#pool_pop_waiting">pool_pop_waiting</a></li>
+<li><a href="#pool_shutdown">pool_shutdown</a></li>
+<li><a href="#pool_start">pool_start</a></li>
+<li><a href="#pool_stop_all_tasks">pool_stop_all_tasks</a></li>
+<li><a href="#pool_stop_task">pool_stop_task</a></li>
+</ul></details></li>
+<li><a href="#run">run</a></li>
+<li class="doc-index-group"><details open><summary>run_… <span class="doc-index-group-count">(5)</span></summary>
+<ul>
+<li><a href="#run_with_data">run_with_data</a></li>
+<li><a href="#run_with_poly_data">run_with_poly_data</a></li>
+<li><a href="#run_with_poly_data2">run_with_poly_data2</a></li>
+<li><a href="#run_with_poly_data3">run_with_poly_data3</a></li>
+<li><a href="#run_with_poly_data4">run_with_poly_data4</a></li>
+</ul></details></li>
+<li><a href="#start">start</a></li>
+<li><a href="#terminate">terminate</a></li>
+<li><a href="#yield">yield</a></li>
+</ul>
+</details>
+</div>
+<div>
+<details class="doc-index" id="doc-index-procedure-groups" aria-labelledby="doc-index-procedure-groups-header">
+<summary id="doc-index-procedure-groups-header">
+Procedure Groups (0)</summary>
+<p class="pkg-empty-section">This section is empty.</p>
+</details>
+</div>
+</div>
+</div>
+<section class="documentation">
+<h2 id="pkg-types" class="pkg-header">Types</h2>
+<div class="pkg-entity">
+<h3 id="Pool"><span><a class="doc-id-link" href="#Pool">Pool<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L30"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:30</span></a></div></h3>
+<div>
+<pre class="doc-code">Pool :: <span class="keyword-type">struct</span> {
+	allocator:         runtime.<a class="code-typename" href="/base/runtime/#Allocator">Allocator</a>,
+	mutex:             sync.<a class="code-typename" href="/core/sync/#Mutex">Mutex</a>,
+	sem_available:     sync.<a class="code-typename" href="/core/sync/#Sema">Sema</a>,
+	<span class="comment">// the following values are atomic</span>
+	num_waiting:       <a href="/base/builtin#int"><span class="doc-builtin">int</span></a>,
+	num_in_processing: <a href="/base/builtin#int"><span class="doc-builtin">int</span></a>,
+	num_outstanding:   <a href="/base/builtin#int"><span class="doc-builtin">int</span></a>,
+	<span class="comment">// num_waiting + num_in_processing</span>
+	num_done:          <a href="/base/builtin#int"><span class="doc-builtin">int</span></a>,
+	<span class="comment">// called once per thread at startup</span>
+	thread_init_proc:  <a class="code-typename" href="#Thread_Init_Proc">Thread_Init_Proc</a>,
+	thread_init_data:  <a href="/base/builtin#rawptr"><span class="doc-builtin">rawptr</span></a>,
+	<span class="comment">// called once per thread at shutdown</span>
+	thread_fini_proc:  <a class="code-typename" href="#Thread_Fini_Proc">Thread_Fini_Proc</a>,
+	thread_fini_data:  <a href="/base/builtin#rawptr"><span class="doc-builtin">rawptr</span></a>,
+	is_running:        <a href="/base/builtin#bool"><span class="doc-builtin">bool</span></a>,
+	threads:           []^<a class="code-typename" href="#Thread">Thread</a>,
+	tasks:             container_queue.<a class="code-typename" href="/core/container/queue/#Queue">Queue</a>($T=Task),
+	tasks_done:        [<span class="keyword">dynamic</span>]<a class="code-typename" href="#Task">Task</a>,
+}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Do not access the pool's members directly while the pool threads are running,
+since they use different kinds of locking and mutual exclusion devices.
+Careless access can and will lead to nasty bugs. Once initialized, the
+pool's memory address is not allowed to change until it is destroyed.</p>
+</details>
+<details class="doc-examples" data-name="Pool"><summary>External examples <span class="doc-examples-names">thread/pool/basic</span></summary><div class="doc-examples-body"></div></details>
+<details class="odin-doc-toggle" open>
+<summary class="hideme">
+<h4 style="display:inline-block">Related Procedures With Parameters</h4>
+</summary>
+<ul>
+<li><a href="#pool_add_task">pool_add_task</a></li>
+<li><a href="#pool_destroy">pool_destroy</a></li>
+<li><a href="#pool_do_work">pool_do_work</a></li>
+<li><a href="#pool_finish">pool_finish</a></li>
+<li><a href="#pool_init">pool_init</a></li>
+<li><a href="#pool_is_empty">pool_is_empty</a></li>
+<li><a href="#pool_join">pool_join</a></li>
+<li><a href="#pool_num_done">pool_num_done</a></li>
+<li><a href="#pool_num_in_processing">pool_num_in_processing</a></li>
+<li><a href="#pool_num_outstanding">pool_num_outstanding</a></li>
+<li><a href="#pool_num_waiting">pool_num_waiting</a></li>
+<li><a href="#pool_pop_done">pool_pop_done</a></li>
+<li><a href="#pool_pop_waiting">pool_pop_waiting</a></li>
+<li><a href="#pool_shutdown">pool_shutdown</a></li>
+<li><a href="#pool_start">pool_start</a></li>
+<li><a href="#pool_stop_all_tasks">pool_stop_all_tasks</a></li>
+<li><a href="#pool_stop_task">pool_stop_task</a></li>
+</ul>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="Pool_Thread_Data"><span><a class="doc-id-link" href="#Pool_Thread_Data">Pool_Thread_Data<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L58"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:58</span></a></div></h3>
+<div>
+<pre class="doc-code">Pool_Thread_Data :: <span class="keyword-type">struct</span> {
+	pool:      ^<a class="code-typename" href="#Pool">Pool</a>,
+	task:      <a class="code-typename" href="#Task">Task</a>,
+	abandoned: <a href="/base/builtin#bool"><span class="doc-builtin">bool</span></a>,
+}</pre>
+</div>
+</div>
+<div class="pkg-entity">
+<h3 id="Task"><span><a class="doc-id-link" href="#Task">Task<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L16"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:16</span></a></div></h3>
+<div>
+<pre class="doc-code">Task :: <span class="keyword-type">struct</span> {
+	procedure:  <a class="code-typename" href="#Task_Proc">Task_Proc</a>,
+	data:       <a href="/base/builtin#rawptr"><span class="doc-builtin">rawptr</span></a>,
+	user_index: <a href="/base/builtin#int"><span class="doc-builtin">int</span></a>,
+	allocator:  runtime.<a class="code-typename" href="/base/runtime/#Allocator">Allocator</a>,
+}</pre>
+</div>
+<details class="doc-examples" data-name="Task"><summary>External examples <span class="doc-examples-names">thread/pool/basic</span></summary><div class="doc-examples-body"></div></details>
+<div class="doc-related-one"><h4>Related Procedures With Parameters</h4> <a href="#pool_do_work">pool_do_work</a></div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme">
+<h4 style="display:inline-block">Related Procedures With Returns</h4>
+</summary>
+<ul>
+<li><a href="#pool_pop_done">pool_pop_done</a></li>
+<li><a href="#pool_pop_waiting">pool_pop_waiting</a></li>
+</ul>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="Task_Proc"><span><a class="doc-id-link" href="#Task_Proc">Task_Proc<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L14"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:14</span></a></div></h3>
+<div>
+<pre class="doc-code">Task_Proc :: <span class="keyword-type">proc</span>(task: <a class="code-typename" href="#Task">Task</a>)</pre>
+</div>
+<div class="doc-related-one"><h4>Related Procedures With Parameters</h4> <a href="#pool_add_task">pool_add_task</a></div>
+</div>
+<div class="pkg-entity">
+<h3 id="Thread"><span><a class="doc-id-link" href="#Thread">Thread<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L43"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:43</span></a></div></h3>
+<div>
+<pre class="doc-code">Thread :: <span class="keyword-type">struct</span> {
+	<span class="keyword-type">using</span> specific:     Thread_Os_Specific,
+	flags:              <span class="keyword-type">bit_set</span>[<a class="code-typename" href="#Thread_State">Thread_State</a>; <a href="/base/builtin#u8"><span class="doc-builtin">u8</span></a>],
+	<span class="comment">// Thread ID. Depending on the platform, may start out as 0 (zero) until the thread</span>
+	<span class="comment">// has had a chance to run.</span>
+	id:                 <a href="/base/builtin#int"><span class="doc-builtin">int</span></a>,
+	<span class="comment">// The thread procedure.</span>
+	procedure:          <a class="code-typename" href="#Thread_Proc">Thread_Proc</a>,
+	<span class="comment">// User-supplied pointer, that will be available to the thread once it is</span>
+	<span class="comment">// started. Should be set after the thread has been created, but before</span>
+	<span class="comment">// it is started.</span>
+	data:               <a href="/base/builtin#rawptr"><span class="doc-builtin">rawptr</span></a>,
+	<span class="comment">// Thread's Name/Description set when the thread starts.</span>
+	<span class="comment">// On Windows, names longer than 255 bytes allocate a temporary buffer with `init_context`'s</span>
+	<span class="comment">// allocator and are skipped on allocation failure. Do not read this field; use `get_name`.</span>
+	name:               runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=string),
+	<span class="comment">// User-supplied integer, that will be available to the thread once it is</span>
+	<span class="comment">// started. Should be set after the thread has been created, but before</span>
+	<span class="comment">// it is started.</span>
+	user_index:         <a href="/base/builtin#int"><span class="doc-builtin">int</span></a>,
+	<span class="comment">// User-supplied array of arguments, that will be available to the thread,</span>
+	<span class="comment">// once it is started. Should be set after the thread has been created,</span>
+	<span class="comment">// but before it is started.</span>
+	user_args:          [<span class="number">8</span>]<a href="/base/builtin#rawptr"><span class="doc-builtin">rawptr</span></a>,
+	<span class="comment">// The thread context.</span>
+	<span class="comment">// This field can be assigned to directly, after the thread has been</span>
+	<span class="comment">// created, but __before__ the thread has been started. This field must</span>
+	<span class="comment">// not be changed after the thread has started.</span>
+	<span class="comment">// </span>
+	<span class="comment">// **Note**: If this field is **not** set, the temp allocator will be managed</span>
+	<span class="comment">// automatically. If it is set, the allocators must be handled manually.</span>
+	<span class="comment">// </span>
+	<span class="comment">// **IMPORTANT**:</span>
+	<span class="comment">// By default, the thread proc will get the same context as `main()` gets.</span>
+	<span class="comment">// In this situation, the thread will get a new temporary allocator which</span>
+	<span class="comment">// will be cleaned up when the thread dies. ***This does NOT happen when</span>
+	<span class="comment">// `init_context` field is initialized***.</span>
+	<span class="comment">// </span>
+	<span class="comment">// If `init_context` is initialized, and `temp_allocator` field is set to</span>
+	<span class="comment">// the default temp allocator, then `runtime.default_temp_allocator_destroy()`</span>
+	<span class="comment">// procedure needs to be called from the thread procedure, in order to prevent</span>
+	<span class="comment">// any memory leaks.</span>
+	init_context:       runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=Context),
+	<span class="comment">// The allocator used to allocate data for the thread.</span>
+	creation_allocator: runtime.<a class="code-typename" href="/base/runtime/#Allocator">Allocator</a>,
+}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Type representing a thread handle and the associated with that thread data.</p>
+</details>
+<details class="doc-examples" data-name="Thread"><summary>External examples <span class="doc-examples-names">thread/basics · thread/sync_mutex</span></summary><div class="doc-examples-body"></div></details>
+<details class="odin-doc-toggle" open>
+<summary class="hideme">
+<h4 style="display:inline-block">Related Procedures With Parameters</h4>
+</summary>
+<ul>
+<li><a href="#destroy">destroy</a></li>
+<li><a href="#get_name">get_name</a></li>
+<li><a href="#is_done">is_done</a></li>
+<li><a href="#join">join</a></li>
+<li><a href="#start">start</a></li>
+<li><a href="#terminate">terminate</a></li>
+</ul>
+</details>
+<details class="odin-doc-toggle" open>
+<summary class="hideme">
+<h4 style="display:inline-block">Related Procedures With Returns</h4>
+</summary>
+<ul>
+<li><a href="#create">create</a></li>
+<li><a href="#create_and_start">create_and_start</a></li>
+<li><a href="#create_and_start_with_data">create_and_start_with_data</a></li>
+<li><a href="#create_and_start_with_poly_data">create_and_start_with_poly_data</a></li>
+<li><a href="#create_and_start_with_poly_data2">create_and_start_with_poly_data2</a></li>
+<li><a href="#create_and_start_with_poly_data3">create_and_start_with_poly_data3</a></li>
+<li><a href="#create_and_start_with_poly_data4">create_and_start_with_poly_data4</a></li>
+</ul>
+</details>
+<details class="odin-doc-toggle">
+<summary class="hideme"><h4 style="display:inline-block">Fields Through <code>using</code> (3)</h4></summary>
+<h6>From <code>using specific: Thread_Os_Specific</code></h6>
+<ul class="doc-objc-methods">
+<li>win32_thread:    sys_windows.<a class="code-typename" href="/core/sys/windows/#HANDLE">HANDLE</a></li>
+<li>win32_thread_id: <a href="/base/builtin#u32"><span class="doc-builtin">u32</span></a></li>
+<li>mutex:           sync.<a class="code-typename" href="/core/sync/#Mutex">Mutex</a></li>
+</ul>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="Thread_Fini_Proc"><span><a class="doc-id-link" href="#Thread_Fini_Proc">Thread_Fini_Proc<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L24"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:24</span></a></div></h3>
+<div>
+<pre class="doc-code">Thread_Fini_Proc :: <span class="keyword-type">proc</span>(thread: ^<a class="code-typename" href="#Thread">Thread</a>, user_data: <a href="/base/builtin#rawptr"><span class="doc-builtin">rawptr</span></a>)</pre>
+</div>
+</div>
+<div class="pkg-entity">
+<h3 id="Thread_Init_Proc"><span><a class="doc-id-link" href="#Thread_Init_Proc">Thread_Init_Proc<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L23"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:23</span></a></div></h3>
+<div>
+<pre class="doc-code">Thread_Init_Proc :: <span class="keyword-type">proc</span>(thread: ^<a class="code-typename" href="#Thread">Thread</a>, user_data: <a href="/base/builtin#rawptr"><span class="doc-builtin">rawptr</span></a>)</pre>
+</div>
+<div class="doc-related-one"><h4>Related Procedures With Parameters</h4> <a href="#pool_init">pool_init</a></div>
+</div>
+<div class="pkg-entity">
+<h3 id="Thread_Priority"><span><a class="doc-id-link" href="#Thread_Priority">Thread_Priority<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L97"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:97</span></a></div></h3>
+<div>
+<pre class="doc-code">Thread_Priority :: <span class="keyword-type">enum</span> <a href="/base/builtin#int"><span class="doc-builtin">int</span></a> {
+	<span class="doc-value" data-value="= 0">Normal, </span>
+	<span class="doc-value" data-value="= 1">Low, </span>
+	<span class="doc-value" data-value="= 2">High, </span>
+}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Type representing priority of a thread.</p>
+</details>
+<details class="odin-doc-toggle" open>
+<summary class="hideme">
+<h4 style="display:inline-block">Related Procedures With Parameters</h4>
+</summary>
+<ul>
+<li><a href="#create">create</a></li>
+<li><a href="#create_and_start">create_and_start</a></li>
+<li><a href="#create_and_start_with_data">create_and_start_with_data</a></li>
+<li><a href="#create_and_start_with_poly_data">create_and_start_with_poly_data</a></li>
+<li><a href="#create_and_start_with_poly_data2">create_and_start_with_poly_data2</a></li>
+<li><a href="#create_and_start_with_poly_data3">create_and_start_with_poly_data3</a></li>
+<li><a href="#create_and_start_with_poly_data4">create_and_start_with_poly_data4</a></li>
+<li><a href="#run">run</a></li>
+<li><a href="#run_with_data">run_with_data</a></li>
+<li><a href="#run_with_poly_data">run_with_poly_data</a></li>
+<li><a href="#run_with_poly_data2">run_with_poly_data2</a></li>
+<li><a href="#run_with_poly_data3">run_with_poly_data3</a></li>
+<li><a href="#run_with_poly_data4">run_with_poly_data4</a></li>
+</ul>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="Thread_Proc"><span><a class="doc-id-link" href="#Thread_Proc">Thread_Proc<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L23"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:23</span></a></div></h3>
+<div>
+<pre class="doc-code">Thread_Proc :: <span class="keyword-type">proc</span>(^<a class="code-typename" href="#Thread">Thread</a>)</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Type for a procedure that will be run in a thread, after that thread has been
+started.</p>
+</details>
+<div class="doc-related-one"><h4>Related Procedures With Parameters</h4> <a href="#create">create</a></div>
+<details class="odin-doc-toggle">
+<summary class="hideme"><h4 style="display:inline-block">Matching Procedures (3)</h4></summary>
+<ul>
+<li><a href="#destroy">destroy</a></li>
+<li><a href="#join">join</a></li>
+<li><a href="#start">start</a></li>
+</ul>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="Thread_State"><span><a class="doc-id-link" href="#Thread_State">Thread_State<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L33"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:33</span></a></div></h3>
+<div>
+<pre class="doc-code">Thread_State :: <span class="keyword-type">enum</span> <a href="/base/builtin#u8"><span class="doc-builtin">u8</span></a> {
+	<span class="doc-value" data-value="= 0">Started, </span>
+	<span class="doc-value" data-value="= 1">Joined, </span>
+	<span class="doc-value" data-value="= 2">Done, </span>
+	<span class="doc-value" data-value="= 3">Self_Cleanup, </span>
+}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Type representing the state/flags of the thread.</p>
+</details>
+</div>
+<h2 id="pkg-constants" class="pkg-header">Constants</h2>
+<div class="pkg-entity">
+<h3 id="IS_SUPPORTED"><span><a class="doc-id-link" href="#IS_SUPPORTED">IS_SUPPORTED<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L17"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:17</span></a></div></h3>
+<div>
+<pre class="doc-code">IS_SUPPORTED :: _IS_SUPPORTED</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Value, specifying whether <code>core:thread</code> functionality is available on the
+current platform.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="MAX_USER_ARGUMENTS"><span><a class="doc-id-link" href="#MAX_USER_ARGUMENTS">MAX_USER_ARGUMENTS<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L28"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:28</span></a></div></h3>
+<div>
+<pre class="doc-code">MAX_USER_ARGUMENTS :: 8</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Maximum number of user arguments for polymorphic thread procedures.</p>
+</details>
+</div>
+<h2 id="pkg-variables" class="pkg-header">Variables</h2>
+<p class="pkg-empty-section">This section is empty.</p>
+<h2 id="pkg-procedures" class="pkg-header">Procedures</h2>
+<div class="pkg-entity">
+<h3 id="create"><span><a class="doc-id-link" href="#create">create<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L118"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:118</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Release)</span>
+create :: <span class="keyword-type">proc</span>(
+	procedure: <a class="code-typename" href="#Thread_Proc">Thread_Proc</a>, 
+	priority:  <a class="code-typename" href="#Thread_Priority">Thread_Priority</a> = Thread_Priority.Normal, 
+	name:      runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=string) = nil, 
+) -> ^<a class="code-typename" href="#Thread">Thread</a> {…}</pre>
+</div>
+<details class="doc-examples" data-name="create"><summary>External examples <span class="doc-examples-names">thread/basics</span></summary><div class="doc-examples-body"></div></details>
+</div>
+<div class="pkg-entity">
+<h3 id="create_and_start"><span><a class="doc-id-link" href="#create_and_start">create_and_start<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L330"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:330</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Release)</span>
+create_and_start :: <span class="keyword-type">proc</span>(
+	fn:           <span class="keyword-type">proc</span>(), 
+	init_context: runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=Context) = nil, 
+	priority:     <a class="code-typename" href="#Thread_Priority">Thread_Priority</a> = Thread_Priority.Normal, 
+	self_cleanup: <a href="/base/builtin#bool"><span class="doc-builtin">bool</span></a> = false, 
+	name:         runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=string) = nil, 
+) -> (t: ^<a class="code-typename" href="#Thread">Thread</a>) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Run a procedure on a different thread.</p>
+<p>This procedure runs the given procedure on another thread. The context
+specified by <code>init_context</code> will be used as the context in which <code>fn</code> is going
+to execute. The thread will have priority specified by the <code>priority</code> parameter.</p>
+<p>If <code>self_cleanup</code> is specified, after the thread finishes the execution of the
+<code>fn</code> procedure, the resources associated with the thread are going to be
+automatically freed.</p>
+<p>Optionally specify the thread's name/description.
+the name/description will be truncated to fit the OS's limit.</p>
+<p><strong>Do not</strong> dereference the <code>^Thread</code> pointer, if this flag is specified.
+That includes calling <a href="#join"><code>join</code></a>, which needs to dereference ^Thread`.</p>
+<p><strong>IMPORTANT</strong>: If <code>init_context</code> is specified and the default temporary allocator
+is used, the thread procedure needs to call <a href="/base/runtime/#default_temp_allocator_destroy"><code>runtime.default_temp_allocator_destroy()</code></a>
+in order to free the resources associated with the temporary allocations.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="create_and_start_with_data"><span><a class="doc-id-link" href="#create_and_start_with_data">create_and_start_with_data<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L369"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:369</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Release)</span>
+create_and_start_with_data :: <span class="keyword-type">proc</span>(
+	data:         <a href="/base/builtin#rawptr"><span class="doc-builtin">rawptr</span></a>, 
+	fn:           <span class="keyword-type">proc</span>(data: <a href="/base/builtin#rawptr"><span class="doc-builtin">rawptr</span></a>), 
+	init_context: runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=Context) = nil, 
+	priority:     <a class="code-typename" href="#Thread_Priority">Thread_Priority</a> = Thread_Priority.Normal, 
+	self_cleanup: <a href="/base/builtin#bool"><span class="doc-builtin">bool</span></a> = false, 
+	name:         runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=string) = nil, 
+) -> (t: ^<a class="code-typename" href="#Thread">Thread</a>) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Run a procedure with one pointer parameter on a different thread.</p>
+<p>This procedure runs the given procedure on another thread. The context
+specified by <code>init_context</code> will be used as the context in which <code>fn</code> is going
+to execute. The thread will have priority specified by the <code>priority</code> parameter.</p>
+<p>If <code>self_cleanup</code> is specified, after the thread finishes the execution of the
+<code>fn</code> procedure, the resources associated with the thread are going to be
+automatically freed.</p>
+<p>Optionally specify the thread's name/description.
+the name/description will be truncated to fit the OS's limit.</p>
+<p><strong>Do not</strong> dereference the <code>^Thread</code> pointer, if this flag is specified.
+That includes calling <a href="#join"><code>join</code></a>, which needs to dereference ^Thread`.</p>
+<p><strong>IMPORTANT</strong>: If <code>init_context</code> is specified and the default temporary allocator
+is used, the thread procedure needs to call <a href="/base/runtime/#default_temp_allocator_destroy"><code>runtime.default_temp_allocator_destroy()</code></a>
+in order to free the resources associated with the temporary allocations.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="create_and_start_with_poly_data"><span><a class="doc-id-link" href="#create_and_start_with_poly_data">create_and_start_with_poly_data<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L412"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:412</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Release)</span>
+create_and_start_with_poly_data :: <span class="keyword-type">proc</span>(
+	data:         $T, 
+	fn:           <span class="keyword-type">proc</span>(data: $T), 
+	init_context: runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=Context) = nil, 
+	priority:     <a class="code-typename" href="#Thread_Priority">Thread_Priority</a> = Thread_Priority.Normal, 
+	self_cleanup: <a href="/base/builtin#bool"><span class="doc-builtin">bool</span></a> = false, 
+	name:         runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=string) = nil, 
+) -> (t: ^<a class="code-typename" href="#Thread">Thread</a>) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Run a procedure with one polymorphic parameter on a different thread.</p>
+<p>This procedure runs the given procedure on another thread. The context
+specified by <code>init_context</code> will be used as the context in which <code>fn</code> is going
+to execute. The thread will have priority specified by the <code>priority</code> parameter.</p>
+<p>If <code>self_cleanup</code> is specified, after the thread finishes the execution of the
+<code>fn</code> procedure, the resources associated with the thread are going to be
+automatically freed.</p>
+<p>Optionally specify the thread's name/description.
+the name/description will be truncated to fit the OS's limit.</p>
+<p><strong>Do not</strong> dereference the <code>^Thread</code> pointer, if this flag is specified.
+That includes calling <a href="#join"><code>join</code></a>, which needs to dereference ^Thread`.</p>
+<p><strong>IMPORTANT</strong>: If <code>init_context</code> is specified and the default temporary allocator
+is used, the thread procedure needs to call <a href="/base/runtime/#default_temp_allocator_destroy"><code>runtime.default_temp_allocator_destroy()</code></a>
+in order to free the resources associated with the temporary allocations.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="create_and_start_with_poly_data2"><span><a class="doc-id-link" href="#create_and_start_with_poly_data2">create_and_start_with_poly_data2<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L461"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:461</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Release)</span>
+create_and_start_with_poly_data2 :: <span class="keyword-type">proc</span>(
+	arg1:         $T1, 
+	arg2:         $T2, 
+	fn:           <span class="keyword-type">proc</span>($T1, $T2), 
+	init_context: runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=Context) = nil, 
+	priority:     <a class="code-typename" href="#Thread_Priority">Thread_Priority</a> = Thread_Priority.Normal, 
+	self_cleanup: <a href="/base/builtin#bool"><span class="doc-builtin">bool</span></a> = false, 
+	name:         runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=string) = nil, 
+) -> (t: ^<a class="code-typename" href="#Thread">Thread</a>) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Run a procedure with two polymorphic parameters on a different thread.</p>
+<p>This procedure runs the given procedure on another thread. The context
+specified by <code>init_context</code> will be used as the context in which <code>fn</code> is going
+to execute. The thread will have priority specified by the <code>priority</code> parameter.</p>
+<p>If <code>self_cleanup</code> is specified, after the thread finishes the execution of the
+<code>fn</code> procedure, the resources associated with the thread are going to be
+automatically freed.</p>
+<p>Optionally specify the thread's name/description.
+the name/description will be truncated to fit the OS's limit.</p>
+<p><strong>Do not</strong> dereference the <code>^Thread</code> pointer, if this flag is specified.
+That includes calling <a href="#join"><code>join</code></a>, which needs to dereference ^Thread`.</p>
+<p><strong>IMPORTANT</strong>: If <code>init_context</code> is specified and the default temporary allocator
+is used, the thread procedure needs to call <a href="/base/runtime/#default_temp_allocator_destroy"><code>runtime.default_temp_allocator_destroy()</code></a>
+in order to free the resources associated with the temporary allocations.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="create_and_start_with_poly_data3"><span><a class="doc-id-link" href="#create_and_start_with_poly_data3">create_and_start_with_poly_data3<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L516"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:516</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Release)</span>
+create_and_start_with_poly_data3 :: <span class="keyword-type">proc</span>(
+	arg1:         $T1, 
+	arg2:         $T2, 
+	arg3:         $T3, 
+	fn:           <span class="keyword-type">proc</span>(arg1: $T1, arg2: $T2, arg3: $T3), 
+	init_context: runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=Context) = nil, 
+	priority:     <a class="code-typename" href="#Thread_Priority">Thread_Priority</a> = Thread_Priority.Normal, 
+	self_cleanup: <a href="/base/builtin#bool"><span class="doc-builtin">bool</span></a> = false, 
+	name:         runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=string) = nil, 
+) -> (t: ^<a class="code-typename" href="#Thread">Thread</a>) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Run a procedure with three polymorphic parameters on a different thread.</p>
+<p>This procedure runs the given procedure on another thread. The context
+specified by <code>init_context</code> will be used as the context in which <code>fn</code> is going
+to execute. The thread will have priority specified by the <code>priority</code> parameter.</p>
+<p>If <code>self_cleanup</code> is specified, after the thread finishes the execution of the
+<code>fn</code> procedure, the resources associated with the thread are going to be
+automatically freed.</p>
+<p>Optionally specify the thread's name/description.
+the name/description will be truncated to fit the OS's limit.</p>
+<p><strong>Do not</strong> dereference the <code>^Thread</code> pointer, if this flag is specified.
+That includes calling <a href="#join"><code>join</code></a>, which needs to dereference ^Thread`.</p>
+<p><strong>IMPORTANT</strong>: If <code>init_context</code> is specified and the default temporary allocator
+is used, the thread procedure needs to call <a href="/base/runtime/#default_temp_allocator_destroy"><code>runtime.default_temp_allocator_destroy()</code></a>
+in order to free the resources associated with the temporary allocations.</p>
+</details>
+<details class="doc-examples" data-name="create_and_start_with_poly_data3"><summary>External examples <span class="doc-examples-names">thread/sync_mutex</span></summary><div class="doc-examples-body"></div></details>
+</div>
+<div class="pkg-entity">
+<h3 id="create_and_start_with_poly_data4"><span><a class="doc-id-link" href="#create_and_start_with_poly_data4">create_and_start_with_poly_data4<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L573"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:573</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Release)</span>
+create_and_start_with_poly_data4 :: <span class="keyword-type">proc</span>(
+	arg1:         $T1, 
+	arg2:         $T2, 
+	arg3:         $T3, 
+	arg4:         $T4, 
+	fn:           <span class="keyword-type">proc</span>(arg1: $T1, arg2: $T2, arg3: $T3, arg4: $T4), 
+	init_context: runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=Context) = nil, 
+	priority:     <a class="code-typename" href="#Thread_Priority">Thread_Priority</a> = Thread_Priority.Normal, 
+	self_cleanup: <a href="/base/builtin#bool"><span class="doc-builtin">bool</span></a> = false, 
+	name:         runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=string) = nil, 
+) -> (t: ^<a class="code-typename" href="#Thread">Thread</a>) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Run a procedure with four polymorphic parameters on a different thread.</p>
+<p>This procedure runs the given procedure on another thread. The context
+specified by <code>init_context</code> will be used as the context in which <code>fn</code> is going
+to execute. The thread will have priority specified by the <code>priority</code> parameter.</p>
+<p>If <code>self_cleanup</code> is specified, after the thread finishes the execution of the
+<code>fn</code> procedure, the resources associated with the thread are going to be
+automatically freed.</p>
+<p>Optionally specify the thread's name/description.
+the name/description will be truncated to fit the OS's limit.</p>
+<p><strong>Do not</strong> dereference the <code>^Thread</code> pointer, if this flag is specified.
+That includes calling <a href="#join"><code>join</code></a>, which needs to dereference ^Thread`.</p>
+<p><strong>IMPORTANT</strong>: If <code>init_context</code> is specified and the default temporary allocator
+is used, the thread procedure needs to call <a href="/base/runtime/#default_temp_allocator_destroy"><code>runtime.default_temp_allocator_destroy()</code></a>
+in order to free the resources associated with the temporary allocations.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="destroy"><span><a class="doc-id-link" href="#destroy">destroy<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L126"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:126</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Acquire)</span>
+destroy :: <span class="keyword-type">proc</span>(thread: ^<a class="code-typename" href="#Thread">Thread</a>) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Wait for the thread to finish and free all data associated with it.</p>
+</details>
+<details class="doc-examples" data-name="destroy"><summary>External examples <span class="doc-examples-names">thread/basics · thread/sync_mutex</span></summary><div class="doc-examples-body"></div></details>
+</div>
+<div class="pkg-entity">
+<h3 id="get_name"><span><a class="doc-id-link" href="#get_name">get_name<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L186"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:186</span></a></div></h3>
+<div>
+<pre class="doc-code">get_name :: <span class="keyword-type">proc</span>(
+	thread:    ^<a class="code-typename" href="#Thread">Thread</a> = nil, 
+	allocator := <a href="/base/runtime/#Context">context.temp_allocator</a>, 
+	loc := <a href="/base/runtime/#Source_Code_Location">#caller_location</a>, 
+) -> (<a href="/base/builtin#string"><span class="doc-builtin">string</span></a>, runtime.<a class="code-typename" href="/base/runtime/#Allocator_Error">Allocator_Error</a>) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Get thread's name/description.</p>
+<p>This procedure returns the name of the given thread. If <code>thread</code> is <code>nil</code>, this procedure returns the name of the calling thread.
+OS level errors are silently ignored.</p>
+<p><strong>Note(linux, bsd)</strong>: Because the thread name is stored in as the <code>cmdline</code>, if the thread name was not set, the command that has been used to create the process will be used as the name of the thread.</p>
+<p>allocates memory for the returned string using provided allocator.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="is_done"><span><a class="doc-id-link" href="#is_done">is_done<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L142"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:142</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Acquire)</span>
+is_done :: <span class="keyword-type">proc</span>(thread: ^<a class="code-typename" href="#Thread">Thread</a>) -> <a href="/base/builtin#bool"><span class="doc-builtin">bool</span></a> {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Check if the thread has finished work.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="join"><span><a class="doc-id-link" href="#join">join<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L150"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:150</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Acquire)</span>
+join :: <span class="keyword-type">proc</span>(thread: ^<a class="code-typename" href="#Thread">Thread</a>) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Wait for the thread to finish work.</p>
+</details>
+<details class="doc-examples" data-name="join"><summary>External examples <span class="doc-examples-names">thread/basics</span></summary><div class="doc-examples-body"></div></details>
+</div>
+<div class="pkg-entity">
+<h3 id="join_multiple"><span><a class="doc-id-link" href="#join_multiple">join_multiple<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L158"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:158</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Acquire)</span>
+join_multiple :: <span class="keyword-type">proc</span>(threads: ..^<a class="code-typename" href="#Thread">Thread</a>) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Wait for all threads to finish work.</p>
+</details>
+<details class="doc-examples" data-name="join_multiple"><summary>External examples <span class="doc-examples-names">thread/sync_mutex</span></summary><div class="doc-examples-body"></div></details>
+</div>
+<div class="pkg-entity">
+<h3 id="pool_add_task"><span><a class="doc-id-link" href="#pool_add_task">pool_add_task<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L205"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:205</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Release)</span>
+pool_add_task :: <span class="keyword-type">proc</span>(
+	pool:       ^<a class="code-typename" href="#Pool">Pool</a>, 
+	allocator:  runtime.<a class="code-typename" href="/base/runtime/#Allocator">Allocator</a>, 
+	procedure:  <a class="code-typename" href="#Task_Proc">Task_Proc</a>, 
+	data:       <a href="/base/builtin#rawptr"><span class="doc-builtin">rawptr</span></a>, 
+	user_index: <a href="/base/builtin#int"><span class="doc-builtin">int</span></a> = 0, 
+) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Add a task to the thread pool.</p>
+<p>Tasks can be added from any thread, not just the thread that created
+the thread pool. You can even add tasks from inside other tasks.</p>
+<p>Each task also needs an allocator which it either owns, or which is thread
+safe.</p>
+<p>Completed tasks remain in the pool until removed with <a href="#pool_pop_done"><code>pool_pop_done</code></a>.
+When reusing the pool, call it once for every task added.</p>
+</details>
+<details class="doc-examples" data-name="pool_add_task"><summary>External examples <span class="doc-examples-names">thread/pool/basic</span></summary><div class="doc-examples-body"></div></details>
+</div>
+<div class="pkg-entity">
+<h3 id="pool_destroy"><span><a class="doc-id-link" href="#pool_destroy">pool_destroy<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L135"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:135</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Acquire)</span>
+pool_destroy :: <span class="keyword-type">proc</span>(pool: ^<a class="code-typename" href="#Pool">Pool</a>) {…}</pre>
+</div>
+<details class="doc-examples" data-name="pool_destroy"><summary>External examples <span class="doc-examples-names">thread/pool/basic</span></summary><div class="doc-examples-body"></div></details>
+</div>
+<div class="pkg-entity">
+<h3 id="pool_do_work"><span><a class="doc-id-link" href="#pool_do_work">pool_do_work<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L380"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:380</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Release)</span>
+pool_do_work :: <span class="keyword-type">proc</span>(pool: ^<a class="code-typename" href="#Pool">Pool</a>, task: <a class="code-typename" href="#Task">Task</a>) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Mostly for internal use.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="pool_finish"><span><a class="doc-id-link" href="#pool_finish">pool_finish<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L396"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:396</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Acquire)</span>
+pool_finish :: <span class="keyword-type">proc</span>(pool: ^<a class="code-typename" href="#Pool">Pool</a>) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Process the rest of the tasks, also use this thread for processing, then join
+all the pool threads.</p>
+<p>Completed tasks are not removed. Retrieve each one with <a href="#pool_pop_done"><code>pool_pop_done</code></a>.
+The pool cannot be restarted after this procedure returns.</p>
+</details>
+<details class="doc-examples" data-name="pool_finish"><summary>External examples <span class="doc-examples-names">thread/pool/basic</span></summary><div class="doc-examples-body"></div></details>
+</div>
+<div class="pkg-entity">
+<h3 id="pool_init"><span><a class="doc-id-link" href="#pool_init">pool_init<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L102"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:102</span></a></div></h3>
+<div>
+<pre class="doc-code">pool_init :: <span class="keyword-type">proc</span>(
+	pool:         ^<a class="code-typename" href="#Pool">Pool</a>, 
+	allocator:    runtime.<a class="code-typename" href="/base/runtime/#Allocator">Allocator</a>, 
+	thread_count: <a href="/base/builtin#int"><span class="doc-builtin">int</span></a>, 
+	init_proc:    <a class="code-typename" href="#Thread_Init_Proc">Thread_Init_Proc</a> = nil, 
+	init_data:    <a href="/base/builtin#rawptr"><span class="doc-builtin">rawptr</span></a> = nil, 
+	fini_proc:    <a class="code-typename" href="#Thread_Init_Proc">Thread_Init_Proc</a> = nil, 
+	fini_data:    <a href="/base/builtin#rawptr"><span class="doc-builtin">rawptr</span></a> = nil, 
+) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Once initialized, the pool's memory address is not allowed to change until
+it is destroyed.</p>
+<p>The thread pool requires an allocator which it either owns, or which is thread safe.</p>
+</details>
+<details class="doc-examples" data-name="pool_init"><summary>External examples <span class="doc-examples-names">thread/pool/basic</span></summary><div class="doc-examples-body"></div></details>
+</div>
+<div class="pkg-entity">
+<h3 id="pool_is_empty"><span><a class="doc-id-link" href="#pool_is_empty">pool_is_empty<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L342"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:342</span></a></div></h3>
+<div>
+<pre class="doc-code">pool_is_empty :: <span class="keyword-type">proc</span>(pool: ^<a class="code-typename" href="#Pool">Pool</a>) -> <a href="/base/builtin#bool"><span class="doc-builtin">bool</span></a> {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>If tasks are only being added from one thread, and this procedure is being
+called from that same thread, it will reliably tell if the thread pool is
+empty or not. Empty in this case means there are no tasks waiting, being
+processed, or <em>done</em>.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="pool_join"><span><a class="doc-id-link" href="#pool_join">pool_join<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L159"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:159</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Acquire)</span>
+pool_join :: <span class="keyword-type">proc</span>(pool: ^<a class="code-typename" href="#Pool">Pool</a>) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Finish tasks that have already started processing, then shut down all pool
+threads. Might leave over waiting tasks, any memory allocated for the
+user data of those tasks will not be freed.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="pool_num_done"><span><a class="doc-id-link" href="#pool_num_done">pool_num_done<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L334"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:334</span></a></div></h3>
+<div>
+<pre class="doc-code">pool_num_done :: <span class="keyword-type">proc</span>(pool: ^<a class="code-typename" href="#Pool">Pool</a>) -> <a href="/base/builtin#int"><span class="doc-builtin">int</span></a> {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Number of tasks which are done processing. Only informational, mostly for
+debugging. Don't rely on this value being consistent with other num_*
+values.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="pool_num_in_processing"><span><a class="doc-id-link" href="#pool_num_in_processing">pool_num_in_processing<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L319"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:319</span></a></div></h3>
+<div>
+<pre class="doc-code">pool_num_in_processing :: <span class="keyword-type">proc</span>(pool: ^<a class="code-typename" href="#Pool">Pool</a>) -> <a href="/base/builtin#int"><span class="doc-builtin">int</span></a> {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Number of tasks currently being processed. Only informational, mostly for
+debugging. Don't rely on this value being consistent with other num_*
+values.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="pool_num_outstanding"><span><a class="doc-id-link" href="#pool_num_outstanding">pool_num_outstanding<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L327"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:327</span></a></div></h3>
+<div>
+<pre class="doc-code">pool_num_outstanding :: <span class="keyword-type">proc</span>(pool: ^<a class="code-typename" href="#Pool">Pool</a>) -> <a href="/base/builtin#int"><span class="doc-builtin">int</span></a> {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Outstanding tasks are all tasks that are not done, that is, tasks that are
+waiting, as well as tasks that are currently being processed. Only
+informational, mostly for debugging. Don't rely on this value being
+consistent with other num_* values.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="pool_num_waiting"><span><a class="doc-id-link" href="#pool_num_waiting">pool_num_waiting<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L312"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:312</span></a></div></h3>
+<div>
+<pre class="doc-code">pool_num_waiting :: <span class="keyword-type">proc</span>(pool: ^<a class="code-typename" href="#Pool">Pool</a>) -> <a href="/base/builtin#int"><span class="doc-builtin">int</span></a> {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Number of tasks waiting to be processed. Only informational, mostly for
+debugging. Don't rely on this value being consistent with other num_*
+values.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="pool_pop_done"><span><a class="doc-id-link" href="#pool_pop_done">pool_pop_done<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L366"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:366</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Acquire)</span>
+pool_pop_done :: <span class="keyword-type">proc</span>(pool: ^<a class="code-typename" href="#Pool">Pool</a>) -> (task: <a class="code-typename" href="#Task">Task</a>, got_task: <a href="/base/builtin#bool"><span class="doc-builtin">bool</span></a>) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Remove and return the next completed task, if one is available.</p>
+<p>The caller is responsible for processing the result and releasing any
+resources associated with the task.</p>
+</details>
+<details class="doc-examples" data-name="pool_pop_done"><summary>External examples <span class="doc-examples-names">thread/pool/basic</span></summary><div class="doc-examples-body"></div></details>
+</div>
+<div class="pkg-entity">
+<h3 id="pool_pop_waiting"><span><a class="doc-id-link" href="#pool_pop_waiting">pool_pop_waiting<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L348"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:348</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Acquire)</span>
+pool_pop_waiting :: <span class="keyword-type">proc</span>(pool: ^<a class="code-typename" href="#Pool">Pool</a>) -> (task: <a class="code-typename" href="#Task">Task</a>, got_task: <a href="/base/builtin#bool"><span class="doc-builtin">bool</span></a>) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Mostly for internal use.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="pool_shutdown"><span><a class="doc-id-link" href="#pool_shutdown">pool_shutdown<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L292"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:292</span></a></div></h3>
+<div>
+<pre class="doc-code">pool_shutdown :: <span class="keyword-type">proc</span>(pool: ^<a class="code-typename" href="#Pool">Pool</a>, exit_code: <a href="/base/builtin#int"><span class="doc-builtin">int</span></a> = 1) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Force the pool to stop all of its threads and put it into a state where
+it will no longer run any more tasks.</p>
+<p>The pool must still be destroyed after this.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="pool_start"><span><a class="doc-id-link" href="#pool_start">pool_start<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L149"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:149</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Release)</span>
+pool_start :: <span class="keyword-type">proc</span>(pool: ^<a class="code-typename" href="#Pool">Pool</a>) {…}</pre>
+</div>
+<details class="doc-examples" data-name="pool_start"><summary>External examples <span class="doc-examples-names">thread/pool/basic</span></summary><div class="doc-examples-body"></div></details>
+</div>
+<div class="pkg-entity">
+<h3 id="pool_stop_all_tasks"><span><a class="doc-id-link" href="#pool_stop_all_tasks">pool_stop_all_tasks<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L245"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:245</span></a></div></h3>
+<div>
+<pre class="doc-code">pool_stop_all_tasks :: <span class="keyword-type">proc</span>(pool: ^<a class="code-typename" href="#Pool">Pool</a>, exit_code: <a href="/base/builtin#int"><span class="doc-builtin">int</span></a> = 1) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Forcibly stop all running tasks.</p>
+<p>The same notes from <a href="#pool_stop_task"><code>pool_stop_task</code></a> apply here.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="pool_stop_task"><span><a class="doc-id-link" href="#pool_stop_task">pool_stop_task<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin#L228"><em>Source</em><span class="doc-source-loc"> &middot; thread_pool.odin:228</span></a></div></h3>
+<div>
+<pre class="doc-code">pool_stop_task :: <span class="keyword-type">proc</span>(pool: ^<a class="code-typename" href="#Pool">Pool</a>, user_index: <a href="/base/builtin#int"><span class="doc-builtin">int</span></a>, exit_code: <a href="/base/builtin#int"><span class="doc-builtin">int</span></a> = 1) -> <a href="/base/builtin#bool"><span class="doc-builtin">bool</span></a> {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Forcibly stop a running task by its user index.</p>
+<p>This will terminate the underlying thread. Ideally, you should use some
+means of communication to stop a task, as thread termination may leave
+resources unclaimed.</p>
+<p>The thread will be restarted to accept new tasks.</p>
+<p>Returns true if the task was found and terminated.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="run"><span><a class="doc-id-link" href="#run">run<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L205"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:205</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Release)</span>
+run :: <span class="keyword-type">proc</span>(
+	fn:           <span class="keyword-type">proc</span>(), 
+	init_context: runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=Context) = nil, 
+	priority:     <a class="code-typename" href="#Thread_Priority">Thread_Priority</a> = Thread_Priority.Normal, 
+	name:         runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=string) = nil, 
+) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Run a procedure on a different thread.</p>
+<p>This procedure runs the given procedure on another thread. The context
+specified by <code>init_context</code> will be used as the context in which <code>fn</code> is going
+to execute. The thread will have priority specified by the <code>priority</code> parameter.</p>
+<p>Optionally specify the thread's name/description.
+the name/description will be truncated to fit the OS's limit.</p>
+<p><strong>IMPORTANT</strong>: If <code>init_context</code> is specified and the default temporary allocator
+is used, the thread procedure needs to call <a href="/base/runtime/#default_temp_allocator_destroy"><code>runtime.default_temp_allocator_destroy()</code></a>
+in order to free the resources associated with the temporary allocations.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="run_with_data"><span><a class="doc-id-link" href="#run_with_data">run_with_data<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L224"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:224</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Release)</span>
+run_with_data :: <span class="keyword-type">proc</span>(
+	data:         <a href="/base/builtin#rawptr"><span class="doc-builtin">rawptr</span></a>, 
+	fn:           <span class="keyword-type">proc</span>(data: <a href="/base/builtin#rawptr"><span class="doc-builtin">rawptr</span></a>), 
+	init_context: runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=Context) = nil, 
+	priority:     <a class="code-typename" href="#Thread_Priority">Thread_Priority</a> = Thread_Priority.Normal, 
+	name:         runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=string) = nil, 
+) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Run a procedure with one pointer parameter on a different thread.</p>
+<p>This procedure runs the given procedure on another thread. The context
+specified by <code>init_context</code> will be used as the context in which <code>fn</code> is going
+to execute. The thread will have priority specified by the <code>priority</code> parameter.</p>
+<p>Optionally specify the thread's name/description.
+the name/description will be truncated to fit the OS's limit.</p>
+<p><strong>IMPORTANT</strong>: If <code>init_context</code> is specified and the default temporary allocator
+is used, the thread procedure needs to call <a href="/base/runtime/#default_temp_allocator_destroy"><code>runtime.default_temp_allocator_destroy()</code></a>
+in order to free the resources associated with the temporary allocations.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="run_with_poly_data"><span><a class="doc-id-link" href="#run_with_poly_data">run_with_poly_data<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L243"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:243</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Release)</span>
+run_with_poly_data :: <span class="keyword-type">proc</span>(
+	data:         $T, 
+	fn:           <span class="keyword-type">proc</span>(data: $T), 
+	init_context: runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=Context) = nil, 
+	priority:     <a class="code-typename" href="#Thread_Priority">Thread_Priority</a> = Thread_Priority.Normal, 
+	name:         runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=string) = nil, 
+) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Run a procedure with one polymorphic parameter on a different thread.</p>
+<p>This procedure runs the given procedure on another thread. The context
+specified by <code>init_context</code> will be used as the context in which <code>fn</code> is going
+to execute. The thread will have priority specified by the <code>priority</code> parameter.</p>
+<p>Optionally specify the thread's name/description.
+the name/description will be truncated to fit the OS's limit.</p>
+<p><strong>IMPORTANT</strong>: If <code>init_context</code> is specified and the default temporary allocator
+is used, the thread procedure needs to call <a href="/base/runtime/#default_temp_allocator_destroy"><code>runtime.default_temp_allocator_destroy()</code></a>
+in order to free the resources associated with the temporary allocations.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="run_with_poly_data2"><span><a class="doc-id-link" href="#run_with_poly_data2">run_with_poly_data2<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L263"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:263</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Release)</span>
+run_with_poly_data2 :: <span class="keyword-type">proc</span>(
+	arg1:         $T1, 
+	arg2:         $T2, 
+	fn:           <span class="keyword-type">proc</span>($T1, $T2), 
+	init_context: runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=Context) = nil, 
+	priority:     <a class="code-typename" href="#Thread_Priority">Thread_Priority</a> = Thread_Priority.Normal, 
+	name:         runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=string) = nil, 
+) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Run a procedure with two polymorphic parameters on a different thread.</p>
+<p>This procedure runs the given procedure on another thread. The context
+specified by <code>init_context</code> will be used as the context in which <code>fn</code> is going
+to execute. The thread will have priority specified by the <code>priority</code> parameter.</p>
+<p>Optionally specify the thread's name/description.
+the name/description will be truncated to fit the OS's limit.</p>
+<p><strong>IMPORTANT</strong>: If <code>init_context</code> is specified and the default temporary allocator
+is used, the thread procedure needs to call <a href="/base/runtime/#default_temp_allocator_destroy"><code>runtime.default_temp_allocator_destroy()</code></a>
+in order to free the resources associated with the temporary allocations.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="run_with_poly_data3"><span><a class="doc-id-link" href="#run_with_poly_data3">run_with_poly_data3<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L283"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:283</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Release)</span>
+run_with_poly_data3 :: <span class="keyword-type">proc</span>(
+	arg1:         $T1, 
+	arg2:         $T2, 
+	arg3:         $T3, 
+	fn:           <span class="keyword-type">proc</span>(arg1: $T1, arg2: $T2, arg3: $T3), 
+	init_context: runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=Context) = nil, 
+	priority:     <a class="code-typename" href="#Thread_Priority">Thread_Priority</a> = Thread_Priority.Normal, 
+	name:         runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=string) = nil, 
+) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Run a procedure with three polymorphic parameters on a different thread.</p>
+<p>This procedure runs the given procedure on another thread. The context
+specified by <code>init_context</code> will be used as the context in which <code>fn</code> is going
+to execute. The thread will have priority specified by the <code>priority</code> parameter.</p>
+<p>Optionally specify the thread's name/description.
+the name/description will be truncated to fit the OS's limit.</p>
+<p><strong>IMPORTANT</strong>: If <code>init_context</code> is specified and the default temporary allocator
+is used, the thread procedure needs to call <a href="/base/runtime/#default_temp_allocator_destroy"><code>runtime.default_temp_allocator_destroy()</code></a>
+in order to free the resources associated with the temporary allocations.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="run_with_poly_data4"><span><a class="doc-id-link" href="#run_with_poly_data4">run_with_poly_data4<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L303"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:303</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Release)</span>
+run_with_poly_data4 :: <span class="keyword-type">proc</span>(
+	arg1:         $T1, 
+	arg2:         $T2, 
+	arg3:         $T3, 
+	arg4:         $T4, 
+	fn:           <span class="keyword-type">proc</span>(arg1: $T1, arg2: $T2, arg3: $T3, arg4: $T4), 
+	init_context: runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=Context) = nil, 
+	priority:     <a class="code-typename" href="#Thread_Priority">Thread_Priority</a> = Thread_Priority.Normal, 
+	name:         runtime.<a class="code-typename" href="/base/runtime/#Maybe">Maybe</a>($T=string) = nil, 
+) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Run a procedure with four polymorphic parameters on a different thread.</p>
+<p>This procedure runs the given procedure on another thread. The context
+specified by <code>init_context</code> will be used as the context in which <code>fn</code> is going
+to execute. The thread will have priority specified by the <code>priority</code> parameter.</p>
+<p>Optionally specify the thread's name/description.
+the name/description will be truncated to fit the OS's limit.</p>
+<p><strong>IMPORTANT</strong>: If <code>init_context</code> is specified and the default temporary allocator
+is used, the thread procedure needs to call <a href="/base/runtime/#default_temp_allocator_destroy"><code>runtime.default_temp_allocator_destroy()</code></a>
+in order to free the resources associated with the temporary allocations.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="start"><span><a class="doc-id-link" href="#start">start<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L134"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:134</span></a></div></h3>
+<div>
+<pre class="doc-code"><span class="odin-attribute">@(synchronizes=.Release)</span>
+start :: <span class="keyword-type">proc</span>(thread: ^<a class="code-typename" href="#Thread">Thread</a>) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Start a suspended thread.</p>
+</details>
+<details class="doc-examples" data-name="start"><summary>External examples <span class="doc-examples-names">thread/basics</span></summary><div class="doc-examples-body"></div></details>
+</div>
+<div class="pkg-entity">
+<h3 id="terminate"><span><a class="doc-id-link" href="#terminate">terminate<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L165"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:165</span></a></div></h3>
+<div>
+<pre class="doc-code">terminate :: <span class="keyword-type">proc</span>(thread: ^<a class="code-typename" href="#Thread">Thread</a>, exit_code: <a href="/base/builtin#int"><span class="doc-builtin">int</span></a>) {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Forcibly terminate a running thread.</p>
+</details>
+</div>
+<div class="pkg-entity">
+<h3 id="yield"><span><a class="doc-id-link" href="#yield">yield<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin#L172"><em>Source</em><span class="doc-source-loc"> &middot; thread.odin:172</span></a></div></h3>
+<div>
+<pre class="doc-code">yield :: <span class="keyword-type">proc</span>() {…}</pre>
+</div>
+<details class="odin-doc-toggle" open>
+<summary class="hideme"><span>&nbsp;</span></summary>
+<p>Yield the execution of the current thread to another OS thread or process.</p>
+</details>
+</div>
+<h2 id="pkg-procedure-groups" class="pkg-header">Procedure Groups</h2>
+<p class="pkg-empty-section">This section is empty.</p>
+</section>
+<section class="documentation">
+<h2 id="pkg-only-on-js" class="pkg-header">Only on JS <span class="pkg-count">1</span></h2>
+<p class="pkg-examples-note">Declared only when building for JS; the rest of this page is from a Windows build.</p>
+<div class="pkg-entity">
+<h3 id="Thread_Os_Specific"><span><a class="doc-id-link" href="#Thread_Os_Specific">Thread_Os_Specific<span class="a-hidden">&nbsp;¶</span></a></span><div class="doc-source"><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_other.odin#L9"><em>Source</em><span class="doc-source-loc"> &middot; thread_other.odin:9</span></a></div></h3>
+<div>
+<pre class="doc-code">Thread_Os_Specific :: <span class="keyword-type">struct</span> {}</pre>
+</div>
+</div>
+</section>
+<h2 id="pkg-source-files">Source Files</h2>
+<ul>
+<li><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread.odin">thread.odin</a></li>
+<li><a href="https://github.com/odin-lang/Odin/tree/master/core/thread/thread_pool.odin">thread_pool.odin</a></li>
+<li><em>(hidden platform specific files)</em></li>
+</ul>
+<h2 id="pkg-generation-information">Generation Information</h2>
+<p>Generated with <code>odin version dev-2026-12 (vendor "odin") Windows_amd64 @ 2026-12-28 21:04:37.216634200 +0000 UTC</code></p>
+</article>
+<div class="col-lg-2 odin-toc-border navbar-light"><div class="sticky-top odin-below-navbar py-3">
+<button type="button" class="odin-sidebar-toggle" data-sidebar="toc-sidebar" onclick="toggleSidebar(this)" aria-expanded="true" title="Toggle Contents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span>Contents</span></button>
+<nav id="TableOfContents">
+<ul>
+<li><a href="#pkg-overview">Overview</a></li>
+<li><a href="#pkg-external-examples">External Examples<span class="toc-count">3</span></a></li>
+<li><a href="#pkg-types">Types<span class="toc-count">10</span></a><ul>
+<li><a href="#Pool">Pool</a></li>
+<li><a href="#Pool_Thread_Data">Pool_<wbr>Thread_<wbr>Data</a></li>
+<li><a href="#Task">Task</a></li>
+<li><a href="#Task_Proc">Task_<wbr>Proc</a></li>
+<li><a href="#Thread">Thread</a></li>
+<li><a href="#Thread_Fini_Proc">Thread_<wbr>Fini_<wbr>Proc</a></li>
+<li><a href="#Thread_Init_Proc">Thread_<wbr>Init_<wbr>Proc</a></li>
+<li><a href="#Thread_Priority">Thread_<wbr>Priority</a></li>
+<li><a href="#Thread_Proc">Thread_<wbr>Proc</a></li>
+<li><a href="#Thread_State">Thread_<wbr>State</a></li>
+</ul>
+</li>
+<li><a href="#pkg-constants">Constants<span class="toc-count">2</span></a><ul>
+<li><a href="#IS_SUPPORTED">IS_<wbr>SUPPORTED</a></li>
+<li><a href="#MAX_USER_ARGUMENTS">MAX_<wbr>USER_<wbr>ARGUMENTS</a></li>
+</ul>
+</li>
+<li class="toc-empty"><a href="#pkg-variables">Variables<span class="toc-count">0</span></a></li>
+<li><a href="#pkg-procedures">Procedures<span class="toc-count">38</span></a><ul>
+<li><a href="#create">create</a></li>
+<li class="toc-group"><span class="toc-group-label">create_…</span>
+<ul>
+<li><a href="#create_and_start">create_<wbr>and_<wbr>start</a></li>
+<li><a href="#create_and_start_with_data">create_<wbr>and_<wbr>start_<wbr>with_<wbr>data</a></li>
+<li><a href="#create_and_start_with_poly_data">create_<wbr>and_<wbr>start_<wbr>with_<wbr>poly_<wbr>data</a></li>
+<li><a href="#create_and_start_with_poly_data2">create_<wbr>and_<wbr>start_<wbr>with_<wbr>poly_<wbr>data2</a></li>
+<li><a href="#create_and_start_with_poly_data3">create_<wbr>and_<wbr>start_<wbr>with_<wbr>poly_<wbr>data3</a></li>
+<li><a href="#create_and_start_with_poly_data4">create_<wbr>and_<wbr>start_<wbr>with_<wbr>poly_<wbr>data4</a></li>
+</ul></li>
+<li><a href="#destroy">destroy</a></li>
+<li><a href="#get_name">get_<wbr>name</a></li>
+<li><a href="#is_done">is_<wbr>done</a></li>
+<li><a href="#join">join</a></li>
+<li><a href="#join_multiple">join_<wbr>multiple</a></li>
+<li class="toc-group"><span class="toc-group-label">pool_…</span>
+<ul>
+<li><a href="#pool_add_task">pool_<wbr>add_<wbr>task</a></li>
+<li><a href="#pool_destroy">pool_<wbr>destroy</a></li>
+<li><a href="#pool_do_work">pool_<wbr>do_<wbr>work</a></li>
+<li><a href="#pool_finish">pool_<wbr>finish</a></li>
+<li><a href="#pool_init">pool_<wbr>init</a></li>
+<li><a href="#pool_is_empty">pool_<wbr>is_<wbr>empty</a></li>
+<li><a href="#pool_join">pool_<wbr>join</a></li>
+<li><a href="#pool_num_done">pool_<wbr>num_<wbr>done</a></li>
+<li><a href="#pool_num_in_processing">pool_<wbr>num_<wbr>in_<wbr>processing</a></li>
+<li><a href="#pool_num_outstanding">pool_<wbr>num_<wbr>outstanding</a></li>
+<li><a href="#pool_num_waiting">pool_<wbr>num_<wbr>waiting</a></li>
+<li><a href="#pool_pop_done">pool_<wbr>pop_<wbr>done</a></li>
+<li><a href="#pool_pop_waiting">pool_<wbr>pop_<wbr>waiting</a></li>
+<li><a href="#pool_shutdown">pool_<wbr>shutdown</a></li>
+<li><a href="#pool_start">pool_<wbr>start</a></li>
+<li><a href="#pool_stop_all_tasks">pool_<wbr>stop_<wbr>all_<wbr>tasks</a></li>
+<li><a href="#pool_stop_task">pool_<wbr>stop_<wbr>task</a></li>
+</ul></li>
+<li><a href="#run">run</a></li>
+<li class="toc-group"><span class="toc-group-label">run_…</span>
+<ul>
+<li><a href="#run_with_data">run_<wbr>with_<wbr>data</a></li>
+<li><a href="#run_with_poly_data">run_<wbr>with_<wbr>poly_<wbr>data</a></li>
+<li><a href="#run_with_poly_data2">run_<wbr>with_<wbr>poly_<wbr>data2</a></li>
+<li><a href="#run_with_poly_data3">run_<wbr>with_<wbr>poly_<wbr>data3</a></li>
+<li><a href="#run_with_poly_data4">run_<wbr>with_<wbr>poly_<wbr>data4</a></li>
+</ul></li>
+<li><a href="#start">start</a></li>
+<li><a href="#terminate">terminate</a></li>
+<li><a href="#yield">yield</a></li>
+</ul>
+</li>
+<li class="toc-empty"><a href="#pkg-procedure-groups">Procedure Groups<span class="toc-count">0</span></a></li>
+<li><a href="#pkg-only-on-js">Only on JS<span class="toc-count">1</span></a><ul>
+<li><a href="#Thread_Os_Specific">Thread_<wbr>Os_<wbr>Specific</a></li>
+</ul></li>
+<li><a href="#pkg-source-files">Source Files</a></li><li><a href="#pkg-generation-information">Generation Information</a></li></ul>
+</nav>
+</div></div>
+<script type="text/javascript">var odin_pkg_name = "thread";</script>
+</div>
+
+</div>
+</main>
+
+<footer class="odin-footer">
+	<div class="container pb-5 pt-5">
+		<div class="row g-4">
+		<div class="col">
+		<a class="navbar-brand" href="https://odin-lang.org">
+		<img class="mb-3" src="https://odin-lang.org/logo.svg" height="30" alt="Odin"></a>
+		<p>
+		The Data-Oriented Language for Sane Software Development.
+		</p>
+		</div>
+		<nav class="col-md-auto">
+			<h4 class="fw-normal">Resources</h4>
+			<ul class="list-unstyled">
+			<li><a href="https://odin-lang.org/docs" class="link-light">Docs</a></li>
+			<li><a href="https://pkg.odin-lang.org/" class="link-light">Packages</a></li>
+			<li><a href="https://odin-lang.org/news" class="link-light">News</a></li>
+			</ul>
+		</nav>
+		<nav class="col-md-auto">
+			<h4 class="fw-normal">Community</h4>
+			<ul class="list-unstyled">
+			<li><a href="https://github.com/odin-lang/Odin" target="_blank" class="link-light">GitHub</a></li>
+			<li><a href="https://forum.odin-lang.org" target="_blank" class="link-light">Forum</a></li>
+			<li><a href="https://discord.com/invite/sVBPHEv" target="_blank" class="link-light">Discord</a></li>
+			<li><a href="https://www.twitch.tv/ginger_bill" target="_blank" class="link-light">Twitch</a></li>
+			<li><a href="https://www.youtube.com/channel/UCUSck1dOH7VKmG4lRW7tZXg" target="_blank" class="link-light">YouTube</a></li>
+			<li><a href="https://odin-lang.org/showcase" target="_blank" class="link-light">Showcase</a></li>
+			<li><a href="https://odin-lang.org/games" target="_blank" class="link-light">Games</a></li>
+			</ul>
+		</nav>
+		<nav class="col-md-auto">
+			<h4 class="fw-normal">Contribute</h4>
+			<ul class="list-unstyled">
+			<li><a href="https://github.com/odin-lang/Odin/issues" target="_blank" class="link-light">Issues</a></li>
+			<li><a href="https://www.patreon.com/gingerbill" target="_blank" class="link-light">Donate</a></li>
+			</ul>
+			</nav>
+		</div>
+		<div class="mt-4 text-muted">© 2016–2026 Ginger Bill</div>
+	</div>
+</footer>
+
+<script src="https://odin-lang.org/lib/bootstrap/js/bootstrap.min.js"></script>
+<script src="https://odin-lang.org/js/script.js"></script>
+<script src="/core/thread/pkg-data.js"></script>
+<script src="/search.js"></script>
+</body>
+</html>
